@@ -16,7 +16,7 @@ def sample(model, prompts, max_new, pad_id, eos_ids, temperature=1., greedy=Fals
         mask[i, -len(p):] = 1
     positions = mask.cumsum(-1)-1
     positions.masked_fill_(mask == 0, 0)
-    active = torch.ones(batch, device=device, dtype=torch.bool)
+    row_map = torch.arange(batch, device=device)
     lengths = torch.zeros(batch, device=device, dtype=torch.long)
     out_ids = torch.full((batch, max_new), pad_id, device=device, dtype=torch.long)
     out_lp = torch.zeros((batch, max_new), device=device, dtype=torch.float32)
@@ -29,22 +29,27 @@ def sample(model, prompts, max_new, pad_id, eos_ids, temperature=1., greedy=Fals
         logits = model.lm_head(out.last_hidden_state[:, -1, :]).float()/temperature
         lp = F.log_softmax(logits, dim=-1)
         token = logits.argmax(-1) if greedy else torch.multinomial(lp.exp(), 1, generator=generator).squeeze(-1)
-        token = torch.where(active, token, pad_id)
-        out_ids[:, t] = token
-        out_lp[:, t] = lp.gather(1, token[:, None]).squeeze(1)
-        lengths += active.long()
-        stop = torch.zeros_like(active)
+        out_ids[row_map, t] = token
+        out_lp[row_map, t] = lp.gather(1, token[:, None]).squeeze(1)
+        lengths[row_map] += 1
+        stop = torch.zeros_like(token, dtype=torch.bool)
         for eos in eos_ids:
             stop |= token == eos
-        active &= ~stop
+        active = ~stop
         if progress is not None and (t == 0 or (t+1) % 128 == 0):
             progress(t+1, int(active.sum().item()))
         if not active.any().item():
             break
-        ids = token[:, None]
-        positions = mask.sum(-1, keepdim=True)
-        # Finished sequences remain padding; their subsequent outputs are discarded.
-        mask = torch.cat((mask, active.long()[:, None]), dim=-1)
+        keep = active.nonzero(as_tuple=False).squeeze(1)
+        ids = token[keep, None]
+        positions = mask.sum(-1, keepdim=True)[keep]
+        if len(keep) != len(row_map):
+            # Upstream DynamicCache operation: remove finished rows rather than
+            # repeatedly computing every layer for EOS/padding until the tail ends.
+            past.batch_select_indices(keep)
+            mask = mask[keep]
+            row_map = row_map[keep]
+        mask = torch.cat((mask, torch.ones((len(keep),1),device=device,dtype=mask.dtype)), dim=-1)
     all_ids, all_lp, lens = out_ids.cpu(), out_lp.cpu(), lengths.cpu().tolist()
     rows = []
     eos_set = set(eos_ids)

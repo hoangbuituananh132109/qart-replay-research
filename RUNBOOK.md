@@ -14,6 +14,8 @@ No QAT, SFT, OPD, or quantization run is authorized by this execution stage.
   shuffle. MATH-500 is reporting-only and excluded by question hash.
 - G8, 8 prompts/source step, 64 completions; 50 source steps initially.
 - Rollout/eval generation batch64 after batch16 systems smoke; update microbatch1.
+- Finished rows are removed with upstream DynamicCache.batch_select_indices;
+  output row mapping remains chronological, EOS/masks/logp preserved.
 - Response3072 plus prompt<=1024 stays within checkpoint's native4096 context.
   This replaces the earlier proposed2048 ceiling before any scientific rollout;
   cap hits remain logged and truncated samples are not called intrinsically bad.

@@ -63,3 +63,27 @@ def test_verifier():
     from qart.core import verify_answer
     assert verify_answer(r'answer: \boxed{\frac{1}{2}}', r'\boxed{0.5}')[0] == 1
     assert verify_answer(r'answer: \boxed{3}', r'\boxed{4}')[0] == 0
+
+
+def test_finished_rows_removed_from_cache_and_compute():
+    m = tiny()
+    class Head(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.batch_sizes = []
+        def forward(self, x):
+            self.batch_sizes.append(x.shape[0])
+            logits = torch.zeros(x.shape[0],32)
+            logits[:,2] = 10
+            if len(self.batch_sizes) == 1:
+                logits[1,2] = 0
+                logits[1,3] = 10
+            return logits
+    head = Head()
+    m.lm_head = head
+    rows = sample(m,[[3,4],[5,6,7]],10,0,[2],greedy=True)
+    assert head.batch_sizes == [2,1]
+    assert rows[0]['completion_token_ids'] == [2]
+    assert rows[1]['completion_token_ids'] == [3,2]
+    assert len(rows[0]['behavior_logprobs']) == 1
+    assert len(rows[1]['behavior_logprobs']) == 2
