@@ -8,7 +8,7 @@
   "dev_samples": 256,
   "group_size": 8,
   "prompts_per_step": 8,
-  "rollout_batch_size": 16,
+  "rollout_batch_size": 64,
   "response_tokens": 3072,
   "prompt_tokens": 1024,
   "steps": 50,

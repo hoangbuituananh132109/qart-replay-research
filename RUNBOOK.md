@@ -13,6 +13,7 @@ No QAT, SFT, OPD, or quantization run is authorized by this execution stage.
 - MATH train1024/dev256; fixed seeded stratified level1–4 manifest, no training
   shuffle. MATH-500 is reporting-only and excluded by question hash.
 - G8, 8 prompts/source step, 64 completions; 50 source steps initially.
+- Rollout/eval generation batch64 after batch16 systems smoke; update microbatch1.
 - Response3072 plus prompt<=1024 stays within checkpoint's native4096 context.
   This replaces the earlier proposed2048 ceiling before any scientific rollout;
   cap hits remain logged and truncated samples are not called intrinsically bad.

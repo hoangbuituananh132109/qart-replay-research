@@ -20,6 +20,10 @@ def prepare():
     if result.returncode:
         raise RuntimeError('CPU gate failed')
     out = prepare_all(Path('/data'), Path('/root/config.json'))
+    from qart.core import atomic_json, sha256
+    atomic_json('/data/prepared/cpu_gate.json', {'status':'PASS','tests':result.stdout.strip(),
+        'manifest':out['manifest_sha256'],
+        'source_sha256':{p.name:sha256(p) for p in Path('/root/qart').glob('*.py')}})
     volume.commit()
     return out
 
