@@ -13,12 +13,28 @@ and behavior/training logp. No new research or quantization experiments tonight.
 - Local ongoing process exec session: `96370` (poll `write_stdin`, captures console).
 - Local console: `D:/Downloads/qart/local_runs/a03_console.log`.
 - Cloud volume: `qart-bf16-20261204`; `/data/runs/<run-id>`.
-- Current state at write: a03 submitted; single L40S allocation pending.
+- Current state: a03 actual L40S running, smoke+restore PASS. Baseline dev done:
+  199/256=77.734375%, caphit1.5625%, median402tokens,309.14s. MATH500 baseline
+  324/500=64.8%, caphit1.8%,median463tokens,570.68s. Now source step1 rollout,
+  RLstep1 COMPLETED, optimizerstep1. Reward.75, groupk[7,7,7,2,7,8,4,6],
+  fm.875, f0=0,f1=.125; gradnorm.283245, actualBF16elements changed1,740,050.
+  35,740completiontokens, caphit3/64,rollout77.38s,update13.40s;
+  peakallocated31.40GiB. Meanabslogpmismatch.00596,clipfraction.000364.
+  UPDATE: source/optimizerstep10 completed. First-shard independent audit PASS
+  64records/35,740tokens: SHA, order, source cursor, original A, policy versions,
+  token/logp/mask lengths, finite values and skip accounting. Audit snapshot only
+  1.7MB local. Source steps2–10 all finite, noOOM, peak remains31.40GiB.
+  UPDATE13source/optimizersteps completed,832rollouts/514,016tokens. Mixed90.38%,
+  caphit2.8846%,gradnormrange.2025–.4288. Step10 checkpoint COMPLETE,69.55s.
+  Medianrollout78.47s/update13.09s. Now step14. Lastcostupper1.72USD for a03
+  at2208s; a01/a02extra~.594upper. Continue25/50; no further code edits needed.
+- GPU UUID GPU-30313eb8-36e7-c396-52e1-cd0d5479a7bd. Finished-row pruning works:
+  at84s first64prompts reached1792tokens with2stillalive, vs a02 at170s only1792.
 - Read-only watcher exec session17577 (45s), writes local status history and
   automatically fetches small reports/metrics when COMPLETE/FAILED.
 - Smoke mean_abs_logp_mismatch=.0086988, initial clipfraction0; gradnorm2.6101,
   master update norm.035934, BF16 elements changed13,418,193; synthetic test only.
-- Source Git commit: `92fbeb7` on local branch `qart-bf16-collector`.
+- Source Git commit: `fe2a741` on local branch `qart-bf16-collector`.
 - CPU exact-source gate PASS8tests at app `ap-dweiBQkCriE2atpyyTugNw`.
 - CPU download/preparation PASS at app `ap-LCcgqNFpYhhnbvHhKYrWyX`.
 
