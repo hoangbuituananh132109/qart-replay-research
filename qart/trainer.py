@@ -403,4 +403,6 @@ def run(root, run_id, commit):
         monitor.done.set()
         monitor.thread.join(timeout=10)
         commit()
-    return report
+    # torch.__version__ is a TorchVersion str subclass. Return the persisted
+    # JSON receipt so desktop clients without torch can deserialize the result.
+    return read_json(folder/'report.json')

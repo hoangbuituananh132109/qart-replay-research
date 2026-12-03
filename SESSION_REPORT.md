@@ -1,90 +1,170 @@
-# QART BF16 collector — session2026-12-04
+# QART — báo cáo collector RL BF16, 2026-12-04
 
-Status: ACTIVE. Do not treat this partial report as completed training.
-Live authority: LIVE_STATE.md and cloud status.json for a03.
+**Hoàn tất 50/50 source steps và 50 optimizer updates. GPU đã kết thúc; chưa chạy replay hoặc quant.**
 
-## Authorized objective
+Model: **Qwen/Qwen2.5-Math-1.5B Base**, một L40S cá nhân thuê trên Modal,
+profile **pippa5 / snowleopard132109**. Đây là pilot một seed để tạo nguồn
+trajectory có gain và kiểm chứng pipeline, chưa phải kết luận về phương pháp quant.
 
-Quick smoke then RL BF16 Qwen2.5-Math-1.5B Base; preserve every source rollout,
-selected behavior log probability, independent teacher-forced log probability,
-group statistics and original order for later chronological replay. No QAT,
-OPD, replay-SFT or preference optimization is running in this session.
+## 1. Kết quả giữ nguyên protocol
 
-## Runtime and provenance
+| Eval | Trước RL | Step25 | Step50 | Thay đổi cuối |
+|---|---:|---:|---:|---:|
+| Dev256 | 199/256 = 77,73% | 209/256 = 81,64% | 215/256 = 83,98% | +16 câu / +6,25 điểm % |
+| MATH-500 | 324/500 = 64,80% | — | 347/500 = 69,40% | +23 câu / +4,60 điểm % |
 
-- Personal Modal profile pippa5 / snowleopard132109; one L40S at a time.
-- Active a03: appap-Bf0TPDmYJfvY3EGXZBcrtP, GPU
-  GPU-30313eb8-36e7-c396-52e1-cd0d5479a7bd.
-- Immutable Modal image im-LzqOAAh3huJm5pkifeEHjL; actual pip freeze and full
-  nvidia-smi in cloud run. Source local commitfe2a741, full code ZIP21KiB in
-  cloud provenance/a03_code_snapshot.zip; fresh exact-source CPU9tests PASS.
-- Pinned model4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2;
-  dataset0530c78699ea5e8eb5530600900e1f328b48acad;
-  MATH5006e4ed1a2a79af7d8630a6b768ec859cb5af4d3be.
-- Main stack: PyTorch2.6.0, Transformers4.51.3, Math-Verify0.9.0,
-  datasets3.5.0, pyarrow19.0.1, accelerate1.6.0. This is a Transformers/PyTorch
-  collector, not a vLLM throughput benchmark or ModelOpt experiment.
+Đều greedy, natural EOS, cùng prompt/tokenizer/ceiling3072 và engine. MATH-500
+chỉ dùng reporting; không dùng chọn model, data, LR hoặc checkpoint. Chạy tiếp
+đến step50 theo kế hoạch cố định, không tune dựa vào kết quả giữa chặng.
 
-## Fixed protocol
+So từng câu: dev có 23 câu từ sai→đúng và
+7 câu đúng→sai; MATH-500 có
+42 sai→đúng và 19 đúng→sai.
+Đây là gain quan sát trên một run; chưa có multiple seeds hoặc kiểm chứng
+replay/FP4. Không trình bày như đã tái lập đầy đủ MRPD.
 
-Full-weight BF16 forward/backward, FP32 master weights and Adam state; seed42;
-G8,8prompts/source step,64trajectories, response3072/native context4096;
-prompt<=1024, generation batch64 with upstream cache removal of finished rows;
-train microbatch1, gradient checkpointing; temperature1/top-p1/top-k0;
-natural EOS. AdamW lr1e-6, warmup5actualupdates thenconstant, betas.9/.999,
-eps1e-8,wd0,maxgradnorm1. Group population-std advantages; clipped GRPO .2,
-global completion-token mean including constant groups; no referenceKL.
-All-zero-advantage batches skip optimizer and are logged as visits.
+| Eval | Cap-hit trước → cuối | Median response trước → cuối |
+|---|---:|---:|
+| Dev256 | 1,56% → 1,56% | 402 → 443 token |
+| MATH-500 | 1,80% → 1,60% | 463 → 483 token |
 
-1024train/256dev fixed seeded subject/level1–4 manifest; zero exact normalized
-question overlap with MATH500. No per-epoch or replay shuffle.50source steps
-visit400training prompts. Dev256 and MATH500 greedy before/after; dev at25.
-Math500 never controls training/data selection. Internal8h/24USD guard, time
-reserved for final eval; estimated upper2.8USD/h including CPU/RAM, not invoice.
+## 2. Thiết lập thực chạy
 
-## Verified results so far
+- Full-weight BF16 forward/backward và gradient accumulation; FP32 master
+  weights/Adam moments. Không LoRA/QLoRA, không SFT warm-up, không OPD/teacher
+  khác, không reference KL, không length reward hoặc process reward.
+- G8,8prompt/source batch =64trajectories, update microbatch1, gradient
+  checkpointing. Một optimizer update sau khi toàn bộ source batch hoàn tất.
+- GRPO group-relative advantage dùng population std +1e-6. Clip0,2; tổng loss
+  token chia cho toàn bộ non-padding completion tokens, bao gồm zero-A groups.
+  All-zero-A batch sẽ skip optimizer hoàn toàn; run này cả50batch có update.
+- AdamW lr1e-6,5actual-update warmup rồi constant; betas(.9,.999),eps1e-8,
+  weight_decay0,max_grad_norm1. Không thay optimizer budget giữa chặng.
+- Temperature1,top-p1,top-k0: full-vocabulary sampling. EOS được tính là action;
+  padding không vào loss. Prompt<=1024,response3072, native context4096,
+  không thay RoPE. Seed42; không shuffle manifest hoặc lịch sử replay.
+- Generation batch64. Dùng upstream DynamicCache.batch_select_indices để loại
+  finished rows; mapping trả về vẫn giữ source-step/group/sample ban đầu.
+- Đây là **Transformers/PyTorch collector**, không phải benchmark vLLM hoặc
+  native FP4 serving. Không dùng NeMo/ModelOpt cho phase BF16 này.
 
-Real GPU smoke128tokens×4completions: gradnorm2.61019, FP32 update norm.035934,
-13,417,825 BF16 elements changed. Synthetic alternating advantages used ONLY for
-smoke; exact original BF16 parameters and Python/NumPy/Torch/CUDA/sampler RNG
-restored and verified before scientific collector. Smoke mean absolute logp
-mismatch.00869877, initial clipfraction0. Independent cached/no-cache BF16
-computation differs numerically; raw differences are retained.
+MATH train fixed1024 + dev256, stratify subject/level1–4 trước rollout đầu.
+Thực tế50steps ghé400prompt độc nhất đầu manifest. Exact normalized-question
+hash không trùng train/dev/MATH-500; không tuyên bố đã loại near duplicates hoặc
+pretraining contamination. Source IDs và manifests đã lưu để audit.
 
-Baseline dev256:199correct=77.734375%, caphit4/256=1.5625%, median402tokens,
-p95=1214tokens,309.14s. MATH500 baseline:324/500=64.8%, caphit9/500=1.8%,
-median463tokens,p95=1330tokens,570.68s.
+## 3. Nguồn trajectory và logprob
 
-Actual RLstep1/optimizerstep1: reward.75, groupk[7,7,7,2,7,8,4,6],fm.875,
-gradnorm.283245,update norm.007168,BF16 elements changed1,740,050;
-35,740completiontokens,cap-hit3/64,rollout77.38s,update13.40s;
-peakallocated31.40GiB,reserved33.82GiB. Mean absolute logp mismatch.00596,
-initial effective clipfraction.0364%.
+| Chỉ số | Thực đo |
+|---|---:|
+| Source steps / optimizer updates | 50 / 50 |
+| Prompt visits / trajectories | 400 / 3.200 |
+| Completion tokens | 1,878,344 |
+| Tokens thuộc trajectory A≠0 | 1,652,913 |
+| Correct trajectories | 1,845/3.200 |
+| Mixed groups | 351/400 = 87,75% |
+| 0/8 groups | 23/400 = 5,75% |
+| 8/8 groups | 26/400 = 6,50% |
+| Cap-hit | 72/3.200 = 2,25% |
+| Grad norm range | 0.1638 – 0.4441 |
+| Mean abs behavior/train logp mismatch, token-weighted | 0.006523 |
+| Initial clipping fraction do mismatch, token-weighted | 0.0442% |
 
-Progress13updates:832rollouts/514,016completiontokens; mixed90.38%,caphit2.885%,
-gradnorm.2025–.4288. Medianrollout78.47s/update13.09s. Step10 full recovery
-checkpoint saved in69.55s. No NaN/Inf/OOM. Current stage14rollout.
+Truncation được lưu riêng; không coi cap-hit là bằng chứng reasoning tự thân sai.
+Scalar signed loss không dùng thay cho độ mạnh gradient. Cached batched BF16 và
+teacher-forced microbatch BF16 có sai lệch số; lưu cả hai, denominator dùng actual
+sampled behavior logp, không thay bằng detached current logp để ép ratio=1.
 
-## Preserved systems attempts
+**Independent full-history audit: PASS.** Kiểm tra SHA256, thứ tự source/group/
+sample, fixed prompt cursor, policy version, original population-std advantages,
+token/logp/mask alignment, finite nonpositive logp, finish reason và optimizer
+skip accounting trên toàn bộ3.200records. Runtime audit cloud cũng PASS.
 
-- a01: batch16 padded finished rows; smoke PASS,0RLupdates,318.31s;
-  upper estimated0.2476USD. Stopped for measured long-tail inefficiency.
-- a02: batch64 still padded finished rows; smoke PASS,0RLupdates,444.45s;
-  upper estimated0.3457USD. Stopped to remove finished KV rows.
-- Raw FAILED/KeyboardInterrupt reports kept, with separate DISPOSITION.json
-  classifying SYSTEMS_SUPERSEDED_BEFORE_RL. These are not model failures.
-- a03 uses upstream DynamicCache.batch_select_indices; cache/row mapping test
-  verified2rows→1row. First64prompts reached1792tokens in84s vs171s for a02.
-  No custom CUDA kernel, no package change, no scientific config rescue.
+Mỗi source step lưu behavior Parquet + old-training-logp Parquet FP32, masks,
+reward/gold/prediction parse flags, group mean/std/A, raw text, token IDs và
+finish reason. Behavior và pre-update training logp được commit **trước optimizer
+step**. PENDING là dấu mốc trước update, UPDATED xác nhận đã update; cả hai được
+giữ bất biến. Replay chỉ xử lý step có UPDATED và checkpoint/cursor phù hợp.
 
-## Evidence location and remaining work
+Python/NumPy/Torch/CUDA/sampler RNG lưu theo step; initial RNG ngay trước
+collector là collector_initial_rng.pt. Model/optimizer/master/RNG checkpoints
+0/10/25/50 có COMPLETE và file hashes. Checkpoint10/25/50 mỗi bản
+21.612.478.242bytes. Checkpoint0 và nguồn HF vẫn được giữ.
 
-Cloud volume qart-bf16-20261204:/runs/qart-bf16-s42-20261204-a03.
-Behavior and training-logp Parquet with SHA256 sidecars committed BEFORE each
-optimizer step; immutable PENDING/UPDATED markers. Model/optimizer/RNG checkpoints
-0/10/25/50; heartbeat and GPU resources every30s, no-progress watchdog20min.
+Đây là **selected-token logprob**, đủ làm nguồn PG replay theo lịch gốc; không
+phải full-vocabulary teacher logits cho forward-KL tùy ý. Replay parity,
+correct-only SFT hoặc FP4 recovery **chưa thực nghiệm**.
 
-Remaining: actual training, final eval, history validation,
-billing/shutdown proof. No RL gain, replay parity or quantized recovery is yet
-claimed. Selected-token logp supports policy-gradient replay; it is not a saved
-full-vocabulary teacher distribution for arbitrary forward-KL distillation.
+## 4. Thời gian, bộ nhớ và chi phí
+
+| Hạng mục | Thực đo |
+|---|---:|
+| a03 wall, gồm load/smoke/train/eval/checkpoint | 115.29 phút |
+| Tổng rollout chính | 62.94 phút |
+| Tổng update, gồm logp/backward/IO/optimizer | 10.64 phút |
+| Tổng verifier source batches | 12.11 giây |
+| Median rollout / update | 78.44s / 12.89s |
+| Tổng5 eval | 35.20 phút |
+| Checkpoint10/25/50 | 3.75 phút |
+| Peak allocated / reserved, cumulative high-water | 31.40 / 35.54 GiB |
+
+Các phase không bao phủ mọi wall time: còn model load, smoke/restore, checkpoint0,
+commit/metadata và orchestration. Không suy ra tốc độ replay/FP4 chỉ từ bảng này.
+
+Ledger pippa5 sau lượt chạy ghi **5.5262USD
+ephemeral compute**, gồm GPU/CPU của a01,a02,a03 và CPU preparation; được bù bằng
+monthly credit. Billed cash0 không có nghĩa compute không tốn credit. Snapshot
+account-level có thể trễ; raw billing JSON được giữ. Volume3.5141USD trong ledger
+là số đã có từ trước và được free_storage offset, không cộng thành GPU cost run.
+Ngân sách nội bộ24USD/8h; thực chạy dùng một L40S tại mọi thời điểm, không quay
+vòng profile hoặc tạo nhiều replica. Container list sau run là **[]**.
+
+Thời gian a03 theo Asia/Bangkok: 2026-12-04 02:10:04 +0700 → 2026-12-04 04:05:21 +0700.
+
+## 5. Provenance và lỗi giữ nguyên
+
+- Main app: ap-Bf0TPDmYJfvY3EGXZBcrtP, taskta-01M8YN0DXQW8J2EECXQFXEVMHR.
+- GPU UUID GPU-30313eb8-36e7-c396-52e1-cd0d5479a7bd, L40S, capability8.9.
+- Modal immutable imageim-LzqOAAh3huJm5pkifeEHjL; Torch2.6.0+cu124,
+  CUDA runtime12.4, driver620.70.06. Full pip freeze và nvidia-smi được giữ.
+- Transformers4.51.3,Math-Verify0.9.0,datasets3.5.0,pyarrow19.0.1,accelerate1.6.0.
+- Model revision4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2.
+- Dataset revision0530c78699ea5e8eb5530600900e1f328b48acad.
+- MATH500 revision6e4ed1a2a79af7d8630a6b768ec859cb5af4d3be.
+- Actual scientific source commitfe2a741; immutable source ZIP trên cloud
+  provenance/a03_code_snapshot.zip, exact-source CPU9tests PASS trước submit.
+
+a01:318,31s, a02:444,45s, đều smoke PASS rồi được dừng ở baseline, **0RLupdates**.
+a01 batch16/a02batch64 vẫn tính finished rows; a03 sửa bằng native cache selection.
+Raw FAILED/KeyboardInterrupt và log được giữ; DISPOSITION gắn nhãn
+SYSTEMS_SUPERSEDED_BEFORE_RL, không đổi thành model failure. Upper cost hai lượt
+trước~0,594USD. Không overwrite evidence hoặc retry GPU tự động.
+
+Smoke GPU dùng4completions×128tokens và synthetic alternating advantages chỉ
+để thử backward/update. Sau đó xác nhận từng BF16 parameter và mọi RNG stream
+được khôi phục đúng checkpoint0; smoke không nằm trong scientific history.
+
+Cuối a03, cloud report đã COMPLETE và audit PASS, nhưng desktop CLI exit1 do
+pickle của TorchVersion (torch.__version__) đòi importtorch trên local không cài
+Torch. Đã lấy JSON trực tiếp, giữ nguyên raw console và tạo DISPOSITION riêng.
+Code sau run sửa return thành đọc persisted JSON, để chỉ trả builtin types;
+4local tests và10remote CPU tests PASS. Không load lại hoặc train lại GPU cho
+lỗi nhận metadata. Scientific source archive vẫn giữ bản đã thực chạy.
+
+## 6. File để tiếp tục ngày mai
+
+- Báo cáo này: D:/Downloads/qart/SESSION_REPORT.md.
+- Trạng thái: D:/Downloads/qart/LIVE_STATE.md.
+- Code/config/runbook: D:/Downloads/qart; local Git branchqart-bf16-collector,
+  chưa publish GitHub.
+- Toàn bộ log/replay data local: D:/Downloads/qart/local_runs/qart-bf16-s42-20261204-a03/.
+  Có metrics.jsonl,metrics.csv,summary.json,history_audit.json,resources.jsonl,
+  raw eval outputs, manifests, original probability shards và checkpoint receipts.
+  Khoảng26MB trước receipts cuối; **không tải model weights về máy local**.
+- Cloud Volumeqart-bf16-20261204:/runs/qart-bf16-s42-20261204-a03; trained model cuối ở
+  /data/runs/qart-bf16-s42-20261204-a03/checkpoints/step_0050. Weights và full recovery states ở cloud.
+
+**STOP sau collector BF16 đã hoàn tất.** Bước sau chỉ khi tiếp tục thảo luận:
+BF16 chronological PG parity và/hoặc correct-only SFT giữ order; FP4-QDQ/STE
+sau khi replay BF16 kiểm chứng. Không coi selected-logp replay là DPO, không
+tuyên bố native FP4 compute hoặc quant recovery đã đạt.

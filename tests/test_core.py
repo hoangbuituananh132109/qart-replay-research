@@ -32,6 +32,16 @@ class PureTests(unittest.TestCase):
         self.assertIsNone(extract_boxed(r'\boxed{broken'))
         self.assertEqual(prompt_hash('hello   world'), prompt_hash('hello world'))
 
+    def test_json_receipt_erases_library_string_subclasses(self):
+        class LibraryVersion(str):
+            pass
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)/'receipt.json'
+            atomic_json(p, {'device': {'torch': LibraryVersion('2.6.0+cu124')}})
+            receipt = read_json(p)
+            self.assertIs(type(receipt['device']['torch']), str)
+            self.assertEqual(receipt['device']['torch'], '2.6.0+cu124')
+
 
 if __name__ == '__main__':
     unittest.main()
