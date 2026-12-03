@@ -287,11 +287,12 @@ lưu đầy đủ rollout/logprob theo chronology và theo dõi đến hoàn t�
   không SFTwarmup/OPD/adapters/KL/lengthreward/shuffle.
 - Dev199→209→215/256 ở0/25/50; cuối83.984375%,gain6.25pp.
 - MATH500324→347/500 =64.8→69.4%,gain23câu/4.6pp. Mộtseed/pilot.
--3200rollouts,1,878,344completiontokens,400promptvisits trên fixed1024manifest.
+- 3200rollouts,1,878,344completiontokens,400promptvisits trên fixed1024manifest.
 - Mixed351/400=87.75%,cap-hit72/3200=2.25%; noNaN/Inf/OOM.
 - Runtime và independent local all-history audit PASS: SHA/order/A/masks/tokenLP.
 - Checkpoints0/10/25/50 giữ đầy đủ; weights/optimizerstates ở Modal Volume
-  qart-bf16-20261204:/runs/{run_id},final/checkpoints/step_0050.
+  qart-bf16-20261204:/runs/{run_id}; modelcuốiở
+  /data/runs/{run_id}/checkpoints/step_0050.
 - Toàn bộ smalllogs+history~26MB cũng ở D:/Downloads/qart/local_runs/{run_id}/.
   Không tải model weights về local. MetricsJSONL/CSV,raw eval outputs đầy đủ.
 - a03wall115.29min,peakallocated31.40GiB. Billing snapshot current
