@@ -5,6 +5,11 @@ Ngày: 2026-12-04, Asia/Bangkok. Trạng thái: khung nghiên cứu để thảo
 chính mới, thay phần trọng tâm phương pháp trong proposal Downloads v0.1.
 Các proposal, cấu hình và báo cáo thực nghiệm cũ vẫn được giữ nguyên.
 
+Thảo luận tiếp theo về chọn data QAT công bằng, khởi tạo trước/sau RL và
+giữ hành vi: [QART_MINIMAL_CONTROLS_AND_THEORY.md](QART_MINIMAL_CONTROLS_AND_THEORY.md).
+Đối chứng rẻ nhất cho giả thuyết relearn-vs-recovery là cho QAT từ finalBF16
+được dùng chính H+ của ta; không cố làm baseline yếu bằng data trái domain.
+
 ### Trọng tâm được làm rõ sau khi đọc lại thảo luận cũ
 
 User nhấn mạnh chỉ cần một hướng chính ở giai đoạn đầu: **tận dụng kinh nghiệm
