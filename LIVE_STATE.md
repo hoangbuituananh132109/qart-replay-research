@@ -1,7 +1,9 @@
 # QART — trạng thái chuẩn để tiếp tục sau compact
 
-**Latest update: SFT execution authorized and in progress. Read
-SFT_LIVE_STATE.md first. The completed state below refers to the source RL run.**
+**Latest update: chronological SFT COMPLETE; MATH-500 335/500 (67.0%), versus
+original 324/500 and RL 347/500. GPU stopped. Read SFT_LIVE_STATE.md and
+SFT_SESSION_REPORT.md first. The remaining text is the historical source RL
+collector state, including its then-pending next steps.**
 
 Updated2026-12-04 Asia/Bangkok. **COMPLETE; không còn GPU/container chạy.**
 
