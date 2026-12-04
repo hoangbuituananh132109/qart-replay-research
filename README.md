@@ -1,5 +1,12 @@
 # QART — chronological RL history
 
+Latest comparison complete: **7 native vLLM configurations**, with correct/total
+for Dev256 and MATH500 in [COMPARISON_GRPO_PTQ_REPORT.md](COMPARISON_GRPO_PTQ_REPORT.md).
+GRPO BF16→PTQ scores347→300/500; NVFP4-forward SFT326/500. GPU stopped.
+[GRPO_PTQ_LIVE_STATE.md](GRPO_PTQ_LIVE_STATE.md) is the current completion state.
+
+Earlier completion notes follow. Their original measurements remain preserved.
+
 Latest task complete: chronological NVFP4-forward SFT (vendor QDQ/STE), native
 vLLM CC500 MATH-500 **65.2%**, versus original PTQ58.4%, BF16-SFT→PTQ60.8%,
 BF16-SFT→BF16 69.8%. All1845-record audit PASS; GPU stopped.

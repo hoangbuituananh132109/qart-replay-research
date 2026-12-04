@@ -1,5 +1,10 @@
 # QART — trạng thái chuẩn để tiếp tục sau compact
 
+**Newest task COMPLETE: matched GRPO BF16 and GRPO→PTQ NVFP4 eval.
+MATH500347/500 (69.4%)→300/500 (60.0%); QAT-SFT326/500 (65.2%).
+Full7-row Dev256/MATH500 table: D:/Downloads/qart/COMPARISON_GRPO_PTQ_REPORT.md.
+Read GRPO_PTQ_LIVE_STATE.md. GPU stopped/containerlist[]. No next GPU run.**
+
 **Newest task COMPLETE: chronological NVFP4-forward SFT from original checkpoint,
 50 updates/1845 records. Native vLLM MATH-500 QAT65.2%, C0-PTQ58.4%,
 BF16-SFT→PTQ60.8%, BF16-SFT→BF16 69.8%. GPU stopped/containerlist[].
