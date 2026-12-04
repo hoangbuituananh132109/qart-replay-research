@@ -1,5 +1,9 @@
 # QART — trạng thái chuẩn để tiếp tục sau compact
 
+**ACTIVE: same-runtime BF16-SFT50steps + PTQ + saved QAT with QDQ off eval.
+Read D:/Downloads/qart/MATCHED_RUNTIME_LIVE_STATE.md. CPU gate PASS. One B200
+run qart-matched-bf16-qat-off-s42-20261204-a01; do not duplicate.**
+
 **Newest task COMPLETE: matched GRPO BF16 and GRPO→PTQ NVFP4 eval.
 MATH500347/500 (69.4%)→300/500 (60.0%); QAT-SFT326/500 (65.2%).
 Full7-row Dev256/MATH500 table: D:/Downloads/qart/COMPARISON_GRPO_PTQ_REPORT.md.
