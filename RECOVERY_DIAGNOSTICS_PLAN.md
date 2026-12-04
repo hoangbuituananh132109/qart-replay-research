@@ -37,3 +37,12 @@ report observed winner, no forced method superiority. Dev/BF16-off quality,
 paired regression and KL are guardrails/diagnostics. Single-seed exploratory
 pilot; no statistical/global behavioral-preservation claim. No new datasets,
 curriculum/shuffle, source RL run or additional QART training in this task.
+
+Interpretation of this control: both branches reuse the
+same historical data. This control tests original-init replay versus post-RL
+recovery, not whether historical data beats final-teacher or raw-dataset targets.
+That data-source question would require a later matched control if warranted.
+Correct-only SFT fits selected historical actions, not the complete teacher
+distribution; better task accuracy need not imply smaller full-vocabulary KL.
+QAD/KL or a valid off-policy PG objective can later use the history strategy,
+but historical sampled logprob ratios are not themselves such an objective.

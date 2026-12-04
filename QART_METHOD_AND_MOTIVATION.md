@@ -10,6 +10,15 @@ giữ hành vi: [QART_MINIMAL_CONTROLS_AND_THEORY.md](QART_MINIMAL_CONTROLS_AND_
 Đối chứng rẻ nhất cho giả thuyết relearn-vs-recovery là cho QAT từ finalBF16
 được dùng chính H+ của ta; không cố làm baseline yếu bằng data trái domain.
 
+**Đối chứng này đã chạy xong:** xem `RECOVERY_SESSION_REPORT.md` và
+`RECOVERY_LIVE_STATE.md`. Cùng H+, thứ tự và 50 step: từ gốc đạt
+Dev 201/256, MATH500 326/500; hậu RL đạt 208/256, 321/500.
+Chưa có bằng chứng từ gốc hơn hậu RL (MATH500 ghép cặp p=0,688;
+99/500 câu khác đúng/sai). Full-vocabulary KL hiện là HF/QDQ trên
+32 Dev prompt × 8 vị trí; chưa phải full native vLLM KL. Không lấy
+điểm toán hoặc top1 gần nhau làm bằng chứng giữ nguyên mọi hành vi.
+GPU đã tắt. Chưa tự chạy đối chứng dữ liệu tĩnh/curriculum/PG/QAD mới.
+
 ### Trọng tâm được làm rõ sau khi đọc lại thảo luận cũ
 
 User nhấn mạnh chỉ cần một hướng chính ở giai đoạn đầu: **tận dụng kinh nghiệm
