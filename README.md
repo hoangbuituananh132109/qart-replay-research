@@ -1,5 +1,11 @@
 # QART — chronological RL history
 
+Newest control COMPLETE: same-runtime BF16-SFT and QAT with QDQ off.
+MATH500 BF16 scores both347/500; NVFP4 deployment294/500 vs326/500.
+Full10-row native table: [MATCHED_RUNTIME_SESSION_REPORT.md](MATCHED_RUNTIME_SESSION_REPORT.md).
+[Current state](MATCHED_RUNTIME_LIVE_STATE.md). GPU stopped, all audits PASS.
+
+
 Latest comparison complete: **7 native vLLM configurations**, with correct/total
 for Dev256 and MATH500 in [COMPARISON_GRPO_PTQ_REPORT.md](COMPARISON_GRPO_PTQ_REPORT.md).
 GRPO BF16→PTQ scores347→300/500; NVFP4-forward SFT326/500. GPU stopped.

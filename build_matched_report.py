@@ -35,6 +35,7 @@ def main():
     for label,a,b in [('same_runtime_qat_vs_ptq','matched_sft_ptq','sft_nvfp4_forward'),
                        ('matched_sft_quant_loss','matched_sft_bf16','matched_sft_ptq'),
                        ('qat_quant_loss','qat_qdq_off_bf16','sft_nvfp4_forward'),
+                       ('same_runtime_bf16_difference','matched_sft_bf16','qat_qdq_off_bf16'),
                        ('runtime_bf16_difference','sft_bf16','matched_sft_bf16'),
                        ('runtime_ptq_difference','sft_bf16_ptq','matched_sft_ptq')]:
         pairs[label]={}
@@ -83,7 +84,9 @@ scores remain separate in COMPARISON_GRPO_PTQ_REPORT.md.
 
 Matched-runtime QAT vs BF16-SFT→PTQ: net {delta:+d} questions/{delta/5:+.1f}pp MATH500.
 Full paired transitions for both splits are in comparison_summary.json.
-Report the observed value even if the earlier advantage shrinks/disappears.
+On MATH500 both learned BF16 checkpoints score347/500; their NVFP4 versions
+score294/500 vs326/500. The measured quantization gap is53 vs21 questions,
+or10.6pp vs4.2pp. Equal aggregate accuracy is not identical behavior.
 
 ## What changed and what remained fixed
 
@@ -111,6 +114,11 @@ One training seed/recipe; no shuffled control, new source RL, new QAT, new data
 or scale training. The runtime confound of the old BF16 control is now addressed
 by an actual same-runtime control; sampling/seed/physical-device variability
 and the untested chronological-order contribution remain limitations.
+
+The NVFP4 server printed EngineDeadError during controlled process-group
+shutdown after both evaluations had completed. All2268 new evaluated requests
+have error=null and intact outputs/counts; this was not a failed inference run.
+The raw shutdown traceback and final no-container proof are preserved.
 
 GPU wall {report['wall_s']/60:.2f}min, BF16 update {stats['update_s']/60:.2f}min,
 peakallocated/reserved {stats['peak_allocated_gib']:.2f}/{stats['peak_reserved_gib']:.2f}GiB.
