@@ -5,6 +5,24 @@ Ngày: 2026-12-04, Asia/Bangkok. Trạng thái: khung nghiên cứu để thảo
 chính mới, thay phần trọng tâm phương pháp trong proposal Downloads v0.1.
 Các proposal, cấu hình và báo cáo thực nghiệm cũ vẫn được giữ nguyên.
 
+### Trọng tâm được làm rõ sau khi đọc lại thảo luận cũ
+
+User nhấn mạnh chỉ cần một hướng chính ở giai đoạn đầu: **tận dụng kinh nghiệm
+đã sinh ra khi model học BF16, cho learner học lại dưới QDQ 4-bit để giữ năng
+lực tốt hơn khi triển khai precision thấp**. Curriculum chỉ là phần bổ sung
+nếu có lợi, không phải điều kiện để hướng chính có giá trị. Không buộc dùng
+GRPO replay, KL, hoặc chứng minh đồng thời mọi giả thuyết trong proposal cũ.
+
+Phương pháp tối giản hiện tại là reward-filtered SFT với quantized forward.
+Pilot đã có tín hiệu matched-runtime: BF16347/500 ở cả hai learner, NVFP4326
+so với294/500. Giá trị riêng của nguồn trajectory RL so với dữ liệu QAT khác
+chưa được cô lập; đó là một câu hỏi đối chứng cần ghi nhớ khi nâng claim,
+không phải lý do mở tất cả nhánh nghiên cứu cùng lúc.
+
+Các mục7–8 dưới đây là danh sách tùy chọn đã từng đề xuất, không phải hàng đợi
+bắt buộc hay điều kiện tất cả phải PASS. Thảo luận chỉ chọn từng bước phục vụ
+câu hỏi chính. Không tự launch GPU hoặc đổi objective vì đọc proposal cũ.
+
 ## 1. Câu hỏi nghiên cứu
 
 > Có thể tái sử dụng trajectory đã thu được trong quá trình post-training BF16
@@ -150,7 +168,7 @@ Order/chronology là ablation thứ cấp. PG/KL, learned scales, mixed BF16/low
 forward, nhiều quantizer và online polish chỉ thêm khi xác định được thiếu sót
 cụ thể. Không tăng độ phức tạp chỉ để làm phương pháp trông mới.
 
-## 7. Thứ tự kiểm chứng tiếp theo đề xuất
+## 7. Các kiểm chứng có thể chọn sau — không bắt buộc làm hết
 
 1. **Re-PTQ độc lập clean BF16 phi của QAT**, cùng recipe/data128 và fresh
    calibration, eval tương tự. Không train thêm. So với packedQAT326/500 và
