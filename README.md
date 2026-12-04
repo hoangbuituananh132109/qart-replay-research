@@ -1,5 +1,11 @@
 # QART — chronological RL history
 
+Current research question/motivation:
+[QART_METHOD_AND_MOTIVATION.md](QART_METHOD_AND_MOTIVATION.md).
+Reuse BF16 RL trajectories to adapt precision; curriculum and PG are optional.
+This design update does not launch a new GPU experiment.
+
+
 Newest control COMPLETE: same-runtime BF16-SFT and QAT with QDQ off.
 MATH500 BF16 scores both347/500; NVFP4 deployment294/500 vs326/500.
 Full10-row native table: [MATCHED_RUNTIME_SESSION_REPORT.md](MATCHED_RUNTIME_SESSION_REPORT.md).

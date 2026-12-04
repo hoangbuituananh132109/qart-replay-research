@@ -1,5 +1,11 @@
 # QART — trạng thái chuẩn để tiếp tục sau compact
 
+**Research framing updated2026-12-04:** read
+D:/Downloads/qart/QART_METHOD_AND_MOTIVATION.md before proposing next runs.
+Core is reuse of BF16 RL trajectories for quantization adaptation; curriculum,
+policy-gradient replay and KL are optional questions. Existing method is
+reward-filtered QAT-SFT, not off-policy GRPO. GPU off; no new run launched.**
+
 **COMPLETE: same-runtime BF16-SFT50steps and QAT QDQ-off eval.
 MATH500: BF16-SFT347→PTQ294; QAT BF16347→NVFP4326. Dev216→187 vs221→201.
 Full10-row table D:/Downloads/qart/MATCHED_RUNTIME_SESSION_REPORT.md.
