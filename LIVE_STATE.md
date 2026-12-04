@@ -1,3 +1,5 @@
+**ACTIVE: fixed-final-teacher KL added to original-init NVFP4 SFT replay. Read KL_REPLAY_LIVE_STATE.md; monitor existing run qart-replay-kl-final-s42-20261204-a01.**
+
 **COMPLETE 2026-12-04: recovery QAT + fidelity diagnostics. Read RECOVERY_LIVE_STATE.md and RECOVERY_SESSION_REPORT.md. GPU off; no next run.**
 
 # QART — trạng thái chuẩn để tiếp tục sau compact
@@ -100,5 +102,6 @@ statusRPC exit0. Rawconsole/report preserved, CLIENT_RECEIPT_DISPOSITION separat
 
 Read SESSION_REPORT.md and RUNBOOK.md; source cfg current. Original oldproject
 Qwen3hybrid evidence/PROJECT_STATE.yaml remains untouched and is not this experiment.
+
 
 
