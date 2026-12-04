@@ -1,38 +1,34 @@
-# Replay NVFP4 + final BF16 teacher KL — submitted
+# Replay NVFP4 + final-teacher KL — USER PAUSED
 
-2026-12-04, Asia/Bangkok. Project D:/Downloads/qart.
-Branch qart-replay-final-teacher-kl, training source commit d74fa4d.
+2026-12-04, Asia/Bangkok. User explicitly requested temporary stop.
+DO NOT launch/resume GPU work until the user asks to continue.
 
-User clarified GRPO/moving-teacher suggestions are ideas, not a request to
-change the current controlled study. Proceed with original SFT+fixed-final KL.
-No GRPO/moving-teacher experiment is running or implicitly authorized here.
+Run qart-replay-kl-final-s42-20261204-a01, pippa5/snowleopard132109.
+App ap-G3YHtglroXSZGa4iu2hJje STOPPED, tasks0, container list[].
+Stopped at 18:34:37 Asia/Bangkok. Local watch process also stopped.
+Receipts: local_runs/kl_apps_paused.json, kl_containers_paused_final.json,
+kl_billing_paused.json, kl_pause_receipt.json, kl_gpu_a01.log.
 
-Run qart-replay-kl-final-s42-20261204-a01, pippa5/snowleopard132109,
-volume qart-bf16-20261204. ONE B200, retries0/maxcontainers1, hard60min,
-internal55min/$9 upper budget. Monitor existing run; never submit a duplicate.
+Training finished50/50,1,845correct records/868,424completion tokens.
+Teacher parameters unchanged (before/after digest check passed), no teacher
+ gradients. Source/order/mask/KL audits ran before diagnostics.
+Checkpoints0/25/50 were written; see saved COMPLETE receipts in pause record.
+Native NVFP4 export completed before training exit. Model weights stay in
+Modal volume qart-bf16-20261204/qat_runs/<run_id>.
 
-Exact CPU gate PASS: local_runs/kl_exact_cpu_gate.json;19 source files have
-byte-hash-matched archive provenance/kl_exact_mounts_a01.zip.
-3 objective tests PASS: formula/direction/full-vocab, teacher detachment,
-completion mask/global token denominator, lambda0 CE gradient and causal/chunk
-alignment. No package changes; same vLLM0.33/ModelOpt0.48 image.
+Heldout diagnostics reached at least steps0/25; stopping may interrupt final
+clean BF16 export/diagnostics. Full native vLLM Dev256+MATH500 eval is unfinished.
+Do NOT mark this run COMPLETE or as a model failure; this is user interruption.
+No final comparison report or quality claim is available for this new arm yet.
 
-- Student original C0, unchanged qat_train.py initialization/calibration,
-  1,845 correct records/868,424 tokens, same source order and50updates.
-- Objective CE+1*KL(teacher||student), temperature1, completion tokens only.
-- Teacher full final RL BF16step50, frozen/eval, no optimizer participation.
-- KL computed full vocabulary FP32, chunked/checkpointed projections;
-  BF16 shadow parameters, vendor NVFP4 W/A QDQ and STE as before.
-- Light combined smoke; log branch gradients/cosine, then restore exact
-  student weights/buffers/RNG/fresh optimizer before the50realupdates.
-- Teacher parameter digest before/after; per-token LP/KL and per-step losses.
-- Checkpoints0/25/50. Same frozen32Dev*8 positions HF/QDQ diagnostics;
-  full new native NVFP4 and clean BF16-off Dev256/MATH500 vLLM CC500.
- 8native prefix probes during each engine load; no old full bench reruns.
+Scientific plan remains original-init SFT+1*full-vocab KL(finalBF16||student),
+T1, exact old positive history/order/50updates. Latest user clarified GRPO and
+moving-teacher ideas were suggestions, not instructions to change this run.
+Training source commitd74fa4d; exact19-file mount archive in Modal provenance/
+kl_exact_mounts_a01.zip. KL_REPLAY_PLAN.md documents the fixed pilot.
 
-Follow local_runs/kl_gpu_a01.log and kl_watch_a01.log. On completion/failure,
-verify containerlist[], capture billing/app shutdown, fetch small evidence only,
-independent SFT and KL audits, paired score comparison and fidelity report.
-Primary promotion rule: heldout meanKL<0.015634924 and nativeMATH>=326/500,
-exploratory one-seed rule, no statistical/general preservation claim.
-Stop after this run. Do not tune lambda or run GRPO on your own.
+On an explicit resume: inspect pause evidence and existing checkpoints/exports;
+resume only missing diagnostics/eval under a NEW execution identity. Do not
+rerun50trainingsteps, overwrite raw evidence, or reuse mkdir-protected partial
+output directories. Fresh CPU gate on exact resume binding, bounded oneGPU,
+no automatic retry, cleanup/stop proof. Do not silently add GRPO or move teacher.
