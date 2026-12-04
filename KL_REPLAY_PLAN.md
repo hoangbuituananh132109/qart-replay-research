@@ -1,9 +1,8 @@
 # Replay NVFP4 + final-BF16 teacher KL
 
-**Execution not submitted.** After this card, user proposed GRPO replay with
-an intermediate-teacher schedule. Shared KL CPU tests and full-history audit
-are complete; await the pending objective/data choice before any GPU work.
-Do not treat this earlier SFT card as authorization to ignore that steering.
+User clarified subsequent GRPO/moving-teacher suggestions were ideas, not a
+request to change this controlled experiment. Proceed with the original
+SFT+fixed-final-teacher KL arm. Other ideas remain unexecuted hypotheses.
 
 Authorized 2026-12-04. One personally rented B200, pippa5/snowleopard132109.
 Question: does a frozen final-RL teacher improve fidelity of original-init
