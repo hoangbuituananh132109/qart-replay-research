@@ -19,6 +19,15 @@ Chưa có bằng chứng từ gốc hơn hậu RL (MATH500 ghép cặp p=0,688;
 điểm toán hoặc top1 gần nhau làm bằng chứng giữ nguyên mọi hành vi.
 GPU đã tắt. Chưa tự chạy đối chứng dữ liệu tĩnh/curriculum/PG/QAD mới.
 
+**Mới nhất: SFT + KL với teacher BF16 cuối đã train/eval xong.**
+Xem `KL_REPLAY_SESSION_REPORT.md`. Giữ nguyên C0/data/order/50step,
+thêm KL coefficient1/T1: native NVFP4 đạt Dev207/256, MATH331/500,
+so với SFT201/256,326/500. BF16-off357/500 so với347/500.
+Heldout HF/QDQ KL tăng0.015635→0.018370; chưa đạt mục tiêu fidelity.
+MATH ghép cặp p0.685; không khẳng định ưu thế từ một seed.
+Lượt resume chỉ eval (optimizer update0), GPU đã tắt. Không tự mở
+lambda sweep, GRPO hoặc moving-teacher từ các gợi ý thảo luận.
+
 ### Trọng tâm được làm rõ sau khi đọc lại thảo luận cũ
 
 User nhấn mạnh chỉ cần một hướng chính ở giai đoạn đầu: **tận dụng kinh nghiệm

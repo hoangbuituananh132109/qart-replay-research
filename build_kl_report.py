@@ -99,6 +99,21 @@ def main():
         '|Variant|Dev /256|MATH500 /500|','|---|---:|---:|']
     for name in ('grpo_bf16','grpo_ptq','qat_qdq_off_bf16','sft_nvfp4_forward','kl_replay_bf16','kl_replay_nvfp4'):
         v=variants[name]['evals'];lines.append(f"|{name}|{v['dev']['correct']}|{v['math500']['correct']}|")
+    pair=pairs['sft_to_kl_native']['math500']
+    old_gap=variants['qat_qdq_off_bf16']['evals']['math500']['correct']-variants['sft_nvfp4_forward']['evals']['math500']['correct']
+    new_gap=variants['kl_replay_bf16']['evals']['math500']['correct']-variants['kl_replay_nvfp4']['evals']['math500']['correct']
+    lines+=['','## Diễn giải kết quả','',
+        'Lượt resume chỉ eval hai export đã có: không train, không hiệu chuẩn lại, không chọn checkpoint mới. '
+        'Hai bản có cùng dữ liệu, thứ tự, số update, calibration digest và runtime như thiết kế.','',
+        'NVFP4 SFT+KL đạt 207/256 Dev và 331/500 MATH500, so với SFT cũ 201/256 và 326/500. '
+        f"Trên MATH500 có {pair['wrong_to_right']} câu sai→đúng và {pair['right_to_wrong']} câu đúng→sai; "
+        f"{pair['discordant']} câu khác kết quả, net +{pair['net']}; McNemar exact p={pair['mcnemar_exact_two_sided_p']:.4f}. "
+        'Một seed và một lượt greedy eval chưa đủ để khẳng định ưu thế.','',
+        f"KL heldout HF/QDQ tăng {100*(new_kl/old_kl-1):.2f}% so với SFT; quy tắc pilot đã chốt không đạt vì mục tiêu fidelity. "
+        'Đây là KL trên 32 Dev prompt ×8 vị trí, không phải full native vLLM KL; không kết luận QAD nói chung không hiệu quả.','',
+        f"MATH500 khi tắt QDQ tăng 347→357, còn NVFP4 tăng 326→331. Chênh lệch BF16-off với NVFP4 trong từng nhánh "
+        f"là {old_gap} câu ở SFT và {new_gap} câu ở SFT+KL. Vì vậy chưa có bằng chứng rằng KL đã giảm mất mát do quant "
+        'trên tập này, dù điểm native nhỉnh hơn. Không điều chỉnh lambda hay mở thêm thí nghiệm trong lượt này.']
     lines+=['','## Teacher fidelity at identical heldout positions','',
         'Same frozen 32 Dev prompts ×8 positions on final-BF16 responses, no reward filtering. '
         'Full-vocabulary KL is HF/QDQ teacher-forced evidence, not global policy KL or full native vLLM KL. '
@@ -118,6 +133,10 @@ def main():
         '|---|---|---:|---:|---:|---:|---:|']
     for name,sets in pairs.items():
         for split,m in sets.items():lines.append(f"|{name}|{split}|{m['wrong_to_right']}|{m['right_to_wrong']}|{m['net']}|{m['discordant']}|{m['mcnemar_exact_two_sided_p']:.5f}|")
+    lines+=['','All accuracy counts use the same natural-EOS/max3072 policy. '
+        f"MATH500 cap hits: SFT NVFP4 {variants['sft_nvfp4_forward']['evals']['math500']['cap_hit']}/500; "
+        f"SFT+KL NVFP4 {variants['kl_replay_nvfp4']['evals']['math500']['cap_hit']}/500. "
+        'No cap was changed or length penalty added. A cap-hit completion is not evidence that its reasoning is intrinsically wrong.']
     smoke=result['smoke'];lines+=['','## Smoke and compute','',
         f"Probe: {smoke['probe_parameter']}, first {smoke['probe_tokens']} completion tokens of one smoke record. "
         f"CE gradient norm {smoke['ce_gradient_norm']:.6f}; KL {smoke['kl_gradient_norm']:.6f}; "
