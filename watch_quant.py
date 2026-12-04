@@ -9,6 +9,7 @@ from pathlib import Path
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('run_id')
+    parser.add_argument('--prefix',choices=('quant_runs','qat_runs'),default='quant_runs')
     args=parser.parse_args()
     os.environ['MODAL_PROFILE']='pippa5'
     import modal
@@ -17,7 +18,7 @@ def main():
     local.mkdir(parents=True,exist_ok=True)
     while True:
         try:
-            raw=b''.join(volume.read_file(f'quant_runs/{args.run_id}/status.json'))
+            raw=b''.join(volume.read_file(f'{args.prefix}/{args.run_id}/status.json'))
             state=json.loads(raw); (local/'status.json').write_bytes(raw)
             print(json.dumps(state),flush=True)
             with (local/'status_history.jsonl').open('a') as f:

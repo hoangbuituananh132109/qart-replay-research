@@ -9,18 +9,21 @@ from pathlib import Path
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('run_id')
+    parser.add_argument('--prefix',choices=('quant_runs','qat_runs'),default='quant_runs')
     args=parser.parse_args()
     os.environ['MODAL_PROFILE']='pippa5'
     import modal
     volume=modal.Volume.from_name('qart-bf16-20261204')
-    prefix=f'quant_runs/{args.run_id}'
+    prefix=f'{args.prefix}/{args.run_id}'
     local=Path(__file__).parent/'local_runs'/args.run_id
     entries=[]
     for entry in volume.iterdir(prefix,recursive=True):
         path=entry.path
         if entry.type.name != 'FILE': continue
         relative=path.removeprefix(prefix+'/')
-        if relative.startswith('nvfp4_checkpoint/') and Path(relative).name not in ('config.json','hf_quant_config.json'):
+        if any(part.endswith('_checkpoint') for part in Path(relative).parts) and Path(relative).name not in ('config.json','hf_quant_config.json'):
+            continue
+        if relative.startswith('checkpoints/') and not relative.endswith('COMPLETE.json'):
             continue
         if entry.size > 100*1024**2: raise ValueError(f'unexpected large evidence file: {path}')
         entries.append((path,relative))

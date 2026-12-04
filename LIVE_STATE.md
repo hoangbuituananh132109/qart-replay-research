@@ -1,5 +1,9 @@
 # QART — trạng thái chuẩn để tiếp tục sau compact
 
+**Newest task active: chronological NVFP4-forward SFT from original checkpoint.
+Read QAT_LIVE_STATE.md and QAT_RUN_PLAN.md first. CPU gate before one B200;
+do not launch duplicate GPU work. Prior results below remain immutable.**
+
 **Newest task COMPLETE: original-checkpoint NVFP4 PTQ + matched vLLM CC500.
 MATH-500 BF16 317/500 (63.4%), NVFP4 292/500 (58.4%), delta -5pp. GPU stopped.
 Read QUANT_LIVE_STATE.md and NVFP4_SESSION_REPORT.md first.**
