@@ -1,3 +1,5 @@
+**ACTIVE: user resumed SFT+KL native evaluation only. Read KL_EVAL_RESUME_LIVE_STATE.md; no retraining.**
+
 **USER PAUSED: replay KL GPU stopped at user request. Train50steps saved; native eval unfinished. Read KL_REPLAY_LIVE_STATE.md. Do not resume until asked.**
 
 **COMPLETE 2026-12-04: recovery QAT + fidelity diagnostics. Read RECOVERY_LIVE_STATE.md and RECOVERY_SESSION_REPORT.md. GPU off; no next run.**
@@ -102,6 +104,7 @@ statusRPC exit0. Rawconsole/report preserved, CLIENT_RECEIPT_DISPOSITION separat
 
 Read SESSION_REPORT.md and RUNBOOK.md; source cfg current. Original oldproject
 Qwen3hybrid evidence/PROJECT_STATE.yaml remains untouched and is not this experiment.
+
 
 
 

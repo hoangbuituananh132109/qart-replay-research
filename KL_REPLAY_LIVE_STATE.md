@@ -1,3 +1,5 @@
+**USER RESUMED EVAL ONLY. Read KL_EVAL_RESUME_LIVE_STATE.md. Existing training stays immutable; new eval identity qart-kl-eval-resume-s42-20261204-a01.**
+
 # Replay NVFP4 + final-teacher KL — USER PAUSED
 
 2026-12-04, Asia/Bangkok. User explicitly requested temporary stop.
@@ -32,3 +34,4 @@ resume only missing diagnostics/eval under a NEW execution identity. Do not
 rerun50trainingsteps, overwrite raw evidence, or reuse mkdir-protected partial
 output directories. Fresh CPU gate on exact resume binding, bounded oneGPU,
 no automatic retry, cleanup/stop proof. Do not silently add GRPO or move teacher.
+
