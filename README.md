@@ -1,5 +1,11 @@
 # QART — chronological RL history
 
+Latest task complete: chronological NVFP4-forward SFT (vendor QDQ/STE), native
+vLLM CC500 MATH-500 **65.2%**, versus original PTQ58.4%, BF16-SFT→PTQ60.8%,
+BF16-SFT→BF16 69.8%. All1845-record audit PASS; GPU stopped.
+See [QAT_SESSION_REPORT.md](QAT_SESSION_REPORT.md) and [QAT_LIVE_STATE.md](QAT_LIVE_STATE.md).
+The previous results below remain historical; HF and vLLM scores are separate.
+
 BF16 RL collection, chronological BF16 SFT, and original-checkpoint NVFP4 PTQ
 are complete. Latest matched vLLM CC500 results: BF16 MATH-500 63.4%, NVFP4 58.4%,
 native CUTLASS NVFP4 on one B200. GPU stopped.
@@ -15,8 +21,8 @@ See [NVFP4_SESSION_REPORT.md](NVFP4_SESSION_REPORT.md),
 - Model weights/checkpoints stay on Modal; small complete logs also local.
 - Chronological SFT from checkpoint 0: 1,845 correct trajectories, 50 updates,
   MATH-500 335/500 (67.0%), dev 216/256. Full record/order/NLL audit PASS.
-- Original-checkpoint NVFP4 PTQ and both matched vLLM baselines measured; no QAT
-  or policy-gradient replay. Source RL/SFT were evaluated with Transformers;
+- Original PTQ and chronological QAT-SFT now measured; no policy-gradient replay.
+  Source RL/SFT historical scores were evaluated with Transformers;
   use the new matched vLLM BF16 reference for the -5pp quant delta.
 
 [RUNBOOK.md](RUNBOOK.md) explains settings, evidence schema and commands.
