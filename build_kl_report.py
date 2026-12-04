@@ -24,9 +24,11 @@ def paired(first,second):
             'discordant':discord,'mcnemar_exact_two_sided_p':p}
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('run_id');args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument('run_id');parser.add_argument('--eval-run');args=parser.parse_args()
     root=Path(__file__).parent;local=root/'local_runs';folder=local/args.run_id
-    report=read_json(folder/'report.json');assert report['status']=='COMPLETE'
+    eval_folder=local/args.eval_run if args.eval_run else folder
+    report=read_json(eval_folder/'report.json');assert report['status']=='COMPLETE'
+    if args.eval_run:assert report['eval_only'] and report['new_optimizer_steps']==0 and report['source_training_run']==args.run_id
     history=audit(folder,local/SOURCE_RUN);kl_audit=audit_kl(folder)
     assert history==report['history_validation'] and kl_audit==report['kl_validation']
     assert report['train']['teacher_parameters_unchanged'] and report['train']['teacher_gradients_absent']
@@ -45,7 +47,7 @@ def main():
     places={'sft_nvfp4_forward':baseline/'sft_nvfp4_forward',
         'qat_qdq_off_bf16':local/'qart-matched-bf16-qat-off-s42-20261204-a01/qat_qdq_off_bf16',
         'grpo_bf16':local/'qart-grpo-ptq-nvfp4-s42-20261204-a01/grpo_bf16',
-        'kl_replay_nvfp4':folder/'kl_replay_nvfp4','kl_replay_bf16':folder/'kl_replay_bf16'}
+        'kl_replay_nvfp4':eval_folder/'kl_replay_nvfp4','kl_replay_bf16':eval_folder/'kl_replay_bf16'}
     tables={name:{split:score_rows(p,split,n) for split,n in [('dev',256),('math500',500)]} for name,p in places.items()}
     for name,sets in tables.items():
         for split,rows in sets.items():assert sum(r['reward'] for r in rows.values())==variants[name]['evals'][split]['correct']
@@ -53,8 +55,8 @@ def main():
         ('sft_to_kl_native','sft_nvfp4_forward','kl_replay_nvfp4'),
         ('sft_to_kl_bf16','qat_qdq_off_bf16','kl_replay_bf16'),
         ('teacher_to_kl_native','grpo_bf16','kl_replay_nvfp4')]}
-    assert 'Using CutlassNvFp4LinearKernel' in (folder/'kl_replay_nvfp4/server.log').read_text(encoding='utf-8')
-    assert 'Using CutlassNvFp4LinearKernel' not in (folder/'kl_replay_bf16/server.log').read_text(encoding='utf-8')
+    assert 'Using CutlassNvFp4LinearKernel' in (eval_folder/'kl_replay_nvfp4/server.log').read_text(encoding='utf-8')
+    assert 'Using CutlassNvFp4LinearKernel' not in (eval_folder/'kl_replay_bf16/server.log').read_text(encoding='utf-8')
     old_kl=old_fidelity['comparisons']['qart_50_qdq_on__vs__rl_bf16_50']['kl_teacher_student_nats']['mean']
     new_kl=fidelity['comparisons']['kl_replay_50_qdq_on__vs__rl_bf16_50']['kl_teacher_student_nats']['mean']
     counts=variants['kl_replay_nvfp4']['evals']
@@ -70,7 +72,7 @@ def main():
         if name=='sft_plus_kl':stats[name]['token_weighted_mean_kl']=sum(r['kl']*r['tokens'] for r in metrics)/868424
     native_mass={};expect=read_json(folder/'fidelity/bridge_expected.json')['models']
     for name,expected in expect.items():
-        native=[json.loads(line) for line in (folder/name/'native_prefix_probe.raw.jsonl').read_text().splitlines()]
+        native=[json.loads(line) for line in (eval_folder/name/'native_prefix_probe.raw.jsonl').read_text().splitlines()]
         errors=[]
         for wanted,got in zip(expected,native):
             assert wanted['prompt_id']==got['prompt_id'] and wanted['prediction_position']==got['prediction_position']
@@ -79,14 +81,16 @@ def main():
             shared=set(h)&set(v);mass=math.fsum(math.exp(h[k]) for k in shared)
             errors.append(math.fsum(math.exp(h[k])*abs(h[k]-v[k]) for k in shared)/mass)
         native_mass[name]={'positions':len(errors),'mean_shared_mass_weighted_abs_logprob_error':sum(errors)/len(errors)}
-    before=read_json(local/'kl_gpu_billing_before.json');after=read_json(local/'kl_billing_after.json')
+    before=read_json(local/('kl_eval_billing_before.json' if args.eval_run else 'kl_gpu_billing_before.json'))
+    after=read_json(local/('kl_eval_billing_after.json' if args.eval_run else 'kl_billing_after.json'))
     cost=float(after['metered_cost_breakdown']['ephemeral_apps'])-float(before['metered_cost_breakdown']['ephemeral_apps'])
-    assert read_json(local/'kl_containers_after.json')==[]
+    assert read_json(local/('kl_eval_containers_after.json' if args.eval_run else 'kl_containers_after.json'))==[]
     result={'status':'PASS','variants':variants,'history':history,'kl_history':kl_audit,'paired':pairs,
         'fidelity':fidelity,'baseline_fidelity':old_fidelity,'smoke':read_json(folder/'kl_smoke_terms.json'),
         'compute':stats,'native_runtime_bridge':native_mass,'exploratory_promotion_rule':promotion,
-        'account_compute_snapshot_delta_usd':cost,'gpu_shutdown':'container list empty'}
-    atomic_json(folder/'comparison_summary.json',result)
+        'account_compute_snapshot_delta_usd':cost,'gpu_shutdown':'container list empty',
+        'source_training_run':args.run_id,'eval_run':args.eval_run,'new_optimizer_steps_on_resume':report.get('new_optimizer_steps')}
+    atomic_json(eval_folder/'comparison_summary.json',result)
     lines=['# Replay NVFP4: SFT versus SFT + final-teacher KL','',
         '2026-12-04, Asia/Bangkok. One seed; exact original C0, 1,845 correct historical records, '
         '868,424 completion-loss tokens, 50 chronological optimizer updates. Same runtime, calibration and optimizer. '
@@ -132,8 +136,10 @@ def main():
         'NVFP4 uses native CutlassNvFp4LinearKernel on B200; training uses ModelOpt QDQ/STE with BF16 arithmetic. '
         'Eight native one-token/top20 probes per already loaded model are saved; these are not full native KL.','',
         json.dumps(native_mass,ensure_ascii=False), '',
-        f"Run `{args.run_id}`; pippa5/snowleopard132109; one B200, total worker wall {report['wall_s']/60:.2f} min. "
+        f"Training run `{args.run_id}`; evaluation run `{args.eval_run or args.run_id}`; "
+        f"pippa5/snowleopard132109; one B200, evaluation-worker wall {report['wall_s']/60:.2f} min. "
         f"Account compute snapshot delta ${cost:.4f} (may reconcile, not a per-function invoice). "
+        'The resumed execution performs zero optimizer updates and reuses completed diagnostics and exact exported weights. '
         'No containers running after completion. Raw outputs, per-token KL/target logprobs, all history audits, '
         'teacher and checkpoint hashes, CPU gates, exact mounted source and resource/billing evidence are retained. '
         'Model weights stay in Modal. No older full benchmark was repeated.','',
