@@ -1,5 +1,8 @@
 # QART — trạng thái chuẩn để tiếp tục sau compact
 
+**Latest update: SFT execution authorized and in progress. Read
+SFT_LIVE_STATE.md first. The completed state below refers to the source RL run.**
+
 Updated2026-12-04 Asia/Bangkok. **COMPLETE; không còn GPU/container chạy.**
 
 ## Latest authorized task đã hoàn thành

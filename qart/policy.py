@@ -86,6 +86,12 @@ def grpo_loss(new_lp, old_lp, advantage, total_active_tokens, clip_epsilon):
     return -torch.minimum(ratio*advantage, clipped*advantage).sum()/total_active_tokens
 
 
+def sft_loss(current_lp, completion_mask, total_batch_tokens):
+    if total_batch_tokens <= 0 or current_lp.shape != completion_mask.shape:
+        raise ValueError('invalid SFT mask/denominator')
+    return -(current_lp*completion_mask.to(current_lp.dtype)).sum()/total_batch_tokens
+
+
 class MasterAdam:
     """BF16 forward/backward with explicit FP32 master weights and Adam state."""
     def __init__(self, model, lr, betas=(.9,.999), eps=1e-8):

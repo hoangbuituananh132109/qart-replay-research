@@ -1,6 +1,7 @@
 import torch
 from transformers import Qwen2Config, Qwen2ForCausalLM
 from qart.policy import sample, completion_logprobs, grpo_loss, MasterAdam
+from qart.policy import sft_loss
 
 
 def tiny():
@@ -87,3 +88,24 @@ def test_finished_rows_removed_from_cache_and_compute():
     assert rows[1]['completion_token_ids'] == [3,2]
     assert len(rows[0]['behavior_logprobs']) == 1
     assert len(rows[1]['behavior_logprobs']) == 2
+
+
+def test_sft_mask_and_global_microbatch_denominator():
+    a=torch.tensor([-2.,-99.],requires_grad=True)
+    b=torch.tensor([-3.],requires_grad=True)
+    loss=sft_loss(a,torch.tensor([True,False]),2)+sft_loss(b,torch.tensor([True]),2)
+    assert loss.item()==2.5
+    loss.backward()
+    torch.testing.assert_close(a.grad,torch.tensor([-.5,0.]))
+    torch.testing.assert_close(b.grad,torch.tensor([-.5]))
+
+
+def test_sft_completion_only_matches_direct_causal_cross_entropy():
+    m=tiny()
+    prompt,completion=[3,4],[5,6,2]
+    lp=completion_logprobs(m,prompt,completion,chunk=2)
+    actual=sft_loss(lp,torch.ones(3,dtype=torch.bool),3)
+    ids=torch.tensor([prompt+completion])
+    logits=m(ids).logits[0,len(prompt)-1:-1]
+    expected=torch.nn.functional.cross_entropy(logits,torch.tensor(completion))
+    torch.testing.assert_close(actual,expected)

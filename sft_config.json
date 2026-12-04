@@ -1,0 +1,15 @@
+{
+  "source_run": "qart-bf16-s42-20261204-a03",
+  "objective": "correct_only_completion_NLL_chronological",
+  "seed": 42,
+  "steps": 50,
+  "learning_rate": 0.000001,
+  "warmup_steps": 5,
+  "max_grad_norm": 1.0,
+  "keep_correct_cap_hit": true,
+  "epochs": 1,
+  "shuffle": false,
+  "max_wall_seconds": 3600,
+  "run_budget_usd": 3.0,
+  "all_in_usd_per_hour_ceiling": 2.8
+}
