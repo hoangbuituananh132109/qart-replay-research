@@ -1,3 +1,5 @@
+**LATEST: CPU-only KL loss/gradient and saved-evidence audit complete. Read KL_LOSS_GRADIENT_AUDIT.md. No loss-sign/mask/detach/normalization bug found;4 CPU tests PASS. Old SFT train full-vocab KL missing. Heldout +17.49% is inconclusive on32 prompts (16 improve/16 worsen); QDQ/native probability mismatch remains separate. User has NOT authorized more GPU. Container inventory empty.**
+
 **COMPLETE: SFT+KL evaluation-only resume finished. Read KL_EVAL_RESUME_LIVE_STATE.md and KL_REPLAY_SESSION_REPORT.md. No GPU or training job running.**
 
 **USER PAUSED: replay KL GPU stopped at user request. Train50steps saved; native eval unfinished. Read KL_REPLAY_LIVE_STATE.md. Do not resume until asked.**
