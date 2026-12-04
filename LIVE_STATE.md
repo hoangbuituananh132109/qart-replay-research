@@ -1,3 +1,5 @@
+**ACTIVE2026-12-04: recovery QAT + fixed-prefix diagnostics submitted. Read D:/Downloads/qart/RECOVERY_LIVE_STATE.md. Monitor appap-7ghMbSRgSMivMROHDm97l5; do not launch a duplicate.**
+
 # QART — trạng thái chuẩn để tiếp tục sau compact
 
 **Research framing updated2026-12-04:** read
@@ -98,3 +100,4 @@ statusRPC exit0. Rawconsole/report preserved, CLIENT_RECEIPT_DISPOSITION separat
 
 Read SESSION_REPORT.md and RUNBOOK.md; source cfg current. Original oldproject
 Qwen3hybrid evidence/PROJECT_STATE.yaml remains untouched and is not this experiment.
+
