@@ -1,6 +1,10 @@
 # QART — trạng thái chuẩn để tiếp tục sau compact
 
-**Latest update: chronological SFT COMPLETE; MATH-500 335/500 (67.0%), versus
+**Newest task COMPLETE: original-checkpoint NVFP4 PTQ + matched vLLM CC500.
+MATH-500 BF16 317/500 (63.4%), NVFP4 292/500 (58.4%), delta -5pp. GPU stopped.
+Read QUANT_LIVE_STATE.md and NVFP4_SESSION_REPORT.md first.**
+
+**Previous result: chronological SFT COMPLETE; MATH-500 335/500 (67.0%), versus
 original 324/500 and RL 347/500. GPU stopped. Read SFT_LIVE_STATE.md and
 SFT_SESSION_REPORT.md first. The remaining text is the historical source RL
 collector state, including its then-pending next steps.**
