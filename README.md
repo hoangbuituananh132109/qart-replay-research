@@ -1,9 +1,12 @@
-# QART — chronological RL history
+# QART — RL trajectory reuse for quantization adaptation
 
 Current research question/motivation:
 [QART_METHOD_AND_MOTIVATION.md](QART_METHOD_AND_MOTIVATION.md).
-Reuse BF16 RL trajectories to adapt precision; curriculum and PG are optional.
-This design update does not launch a new GPU experiment.
+Paper motivation and method draft:
+[paper/QART_MOTIVATION_AND_METHOD.md](paper/QART_MOTIVATION_AND_METHOD.md).
+Core: verifier-accepted BF16 RL trajectories provide supervision for replay
+through a quantized forward. Curriculum scheduling and teacher-KL are optional.
+The current core is supervised replay with QDQ/STE. No new GPU work is launched.
 
 Mathematical formulation/proofs with explicit assumptions and limits:
 [QART_MATHEMATICAL_FOUNDATION.md](QART_MATHEMATICAL_FOUNDATION.md).
@@ -11,6 +14,7 @@ Current measured results: [AVG4_SESSION_REPORT.md](AVG4_SESSION_REPORT.md).
 The historical greedy/boxed-only results below use a different protocol.
 CPU mathematical checks: `python check_qart_mathematics.py` (no GPU/network).
 
+## Historical completion notes
 
 Newest control COMPLETE: same-runtime BF16-SFT and QAT with QDQ off.
 MATH500 BF16 scores both347/500; NVFP4 deployment294/500 vs326/500.

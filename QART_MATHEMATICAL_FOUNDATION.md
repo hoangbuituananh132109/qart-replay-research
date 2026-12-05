@@ -61,7 +61,7 @@ Nếu \(N_k\) khác nhau, (2) khác loss gộp toàn bộ token với mẫu số
 Gộp các trọng số \(w\) theo prefix/action thành phân phối thực nghiệm \(\rho_{\mathcal H}(h,a)\). Đặt \(d_{\mathcal H}(h)=\sum_a\rho_{\mathcal H}(h,a)\), và \(\nu_{\mathcal H}(a\mid h)=\rho_{\mathcal H}(h,a)/d_{\mathcal H}(h)\) tại prefix có mass dương. Khi xác suất target của student dương:
 
 \[
-\boxed{F_D(\phi)=\mathbb E_{h\sim d_{\mathcal H}}\!left[
+\boxed{F_D(\phi)=\mathbb E_{h\sim d_{\mathcal H}}\!\left[
 H(\nu_{\mathcal H}(\cdot\mid h))+
 D_{KL}(\nu_{\mathcal H}(\cdot\mid h)\|Q^D_{\phi,c}(\cdot\mid h))\right].} \tag{3}
 \]
