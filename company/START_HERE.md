@@ -1,5 +1,24 @@
 # Bàn giao QART cho Claude dùng DeepSeek trên máy công ty
 
+## Lượt hiện tại: 8B, chỉ kiểm tra môi trường/resume
+
+Đã chốt **Qwen3-8B-Base + DeepScaleR**. Đọc `NEXT_STUDY_PLAN.md`,
+`STUDY_LOCK.json` và dùng nguyên prompt `FIRST_TASK_CLAUDE.md`.
+Chưa train, chưa load weights8B, chưa chạy CUDA smoke; trả báo cáo về trước.
+Khả năng đổi workspace/số GPU hiện **NOT_TESTED**, không phải tính năng đã sẵn sàng.
+
+Hai gói riêng, tải ở máy có mạng rồi chuyển thủ công:
+
+1. [Code mới](https://github.com/hoangbuituananh132109/qart-replay-research/releases/tag/env-resume-8b-2026-12-05):
+   `qart_company_env_resume_20261205.zip`, giải nén làm root code.
+2. [Data HF private](https://huggingface.co/datasets/TuanAnhHoangBui/qart-deepscaler-8b-20261205):
+   `qart_deepscaler8b_data_v1_20261205.zip`, giải nén vào `data8b/` trong root code.
+   Hướng dẫn và checksum: `DATA_TRANSFER.md`. Không chứa model weights.
+
+Chạy các lệnh trong `FIRST_TASK_CLAUDE.md`, viết hai assessment rồi gửi
+`company_reports/return_env_resume_001/report.zip` về đây. Không chạy các runbook
+historical bên dưới cho lượt8B. Root `config.json` vẫn là cấu hình pilot1.5B.
+
 ## 1. Đọc và làm việc theo vai trò
 
 Người nghiên cứu giữ motivation, phương pháp, quyết định thí nghiệm và phân tích.
@@ -11,7 +30,7 @@ Repo public chứa code và evidence của nghiên cứu đã chạy bằng tài
 nhân. Không tự commit/push model, dữ liệu hoặc báo cáo nội bộ công ty lên repo.
 Công cụ báo cáo chỉ ghi file cục bộ, không có chức năng upload.
 
-## 2. Chuyển vào công ty
+## 2. Gói historical 1.5B — chỉ tham khảo/tái lập pilot cũ
 
 Tải release ZIP `qart_offline_handoff_20261205.zip` bằng trình duyệt ở máy có mạng,
 chuyển thủ công vào công ty, rồi giải nén trong một thư mục làm việc riêng. ZIP có:

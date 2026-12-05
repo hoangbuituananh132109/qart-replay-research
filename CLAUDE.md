@@ -7,6 +7,7 @@ This repository contains historical personally rented research runs and a
 CPU-only company handoff. It does not grant the remote researcher access to
 the company machine. You execute locally and return small text reports.
 
-The first task is environment inventory and a path/API migration assessment,
-not a training run. No network download or automatic package replacement.
+The confirmed next source is Qwen3-8B-Base + DeepScaleR. The first task is
+environment inventory and workspace/world-size resume assessment, not training.
+Read company/STUDY_LOCK.json; no CUDA smoke or network/package replacement.
 The source is public; company reports stay local until the user transfers them.

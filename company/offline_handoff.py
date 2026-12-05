@@ -18,7 +18,7 @@ PACKAGES=('torch','transformers','vllm','nvidia-modelopt','numpy','pyarrow',
           'datasets','math-verify','safetensors','pytest','psutil','accelerate')
 JSON_FILES=('status.json','report.json','train_report.json','summary.json','attempt.json',
             'config.json','packages.json','environment.json','cpu_gate.json','history_audit.json',
-            'sft_history_audit.json','independent_audit.json')
+            'sft_history_audit.json','independent_audit.json','resume_assessment.json','data_verification.json')
 RAW_KEYS={'predictions','responses','examples','raw_outputs','rollouts','text','problem',
           'solution','prompt_token_ids','completion_token_ids','behavior_logprobs',
           'old_training_logprobs','token_logits','per_question'}
@@ -162,6 +162,9 @@ def export_report(run_dir,output_dir):
     for name in ('train.log','export.log','server.log','stderr.log'):
         path=source/name
         if path.is_file() and not path.is_symlink():logs.append('### '+name+'\n\n```text\n'+tail(path,16000)+'\n```')
+    for name in ('ASSESSMENT.md','RESUME_ASSESSMENT.md'):
+        path=source/name
+        if path.is_file() and not path.is_symlink():logs.append('### '+name+'\n\n'+tail(path,16000))
     # Keep full aggregate scalars in JSON; deterministic payload ceiling.
     payload=json.dumps(result,ensure_ascii=False,allow_nan=False).encode()
     if len(payload)>256*1024:
@@ -191,6 +194,7 @@ def main():
     report=sub.add_parser('report');report.add_argument('--run-dir',type=Path,required=True)
     report.add_argument('--output',type=Path,required=True)
     verify=sub.add_parser('verify');verify.add_argument('--root',type=Path,default=Path('.'))
+    verify.add_argument('--manifest',default='HANDOFF_MANIFEST.json')
     args=parser.parse_args();root=Path(__file__).resolve().parents[1]
     if args.action=='preflight':
         args.output.mkdir(parents=True,exist_ok=False)
@@ -198,7 +202,7 @@ def main():
         print(json.dumps(export_report(args.output,args.output/'small-report')))
     elif args.action=='report':print(json.dumps(export_report(args.run_dir,args.output)))
     else:
-        manifest=json.loads((args.root/'HANDOFF_MANIFEST.json').read_text(encoding='utf-8'))
+        manifest=json.loads((args.root/args.manifest).read_text(encoding='utf-8'))
         result=verify_manifest(args.root,manifest);print(json.dumps(result))
         if result['status']!='PASS':raise SystemExit(2)
 

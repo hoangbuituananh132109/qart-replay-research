@@ -72,6 +72,17 @@ class OfflineHandoffTests(unittest.TestCase):
             self.assertTrue(d['warnings'])
             self.assertIn('ValueError',(root/'out/REPORT.md').read_text())
 
+    def test_resume_assessment_is_included_with_evidence_level(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp); source=root/'run';source.mkdir()
+            (source/'resume_assessment.json').write_text(json.dumps({
+                'cpu_serialization':'PASS','gpu_world_size_change':'NOT_TESTED','training_started':False}))
+            (source/'RESUME_ASSESSMENT.md').write_text('GPU resume is not verified.\n')
+            export_report(source,root/'out')
+            d=json.loads((root/'out/summary.json').read_text())
+            self.assertEqual(d['snapshots']['resume_assessment.json']['gpu_world_size_change'],'NOT_TESTED')
+            self.assertIn('GPU resume is not verified',(root/'out/REPORT.md').read_text())
+
 
 if __name__=='__main__':
     unittest.main()

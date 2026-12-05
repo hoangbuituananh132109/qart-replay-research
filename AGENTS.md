@@ -2,6 +2,9 @@
 
 Read `company/START_HERE.md`, `QART_METHOD_AND_MOTIVATION.md`,
 `QART_MATHEMATICAL_FOUNDATION.md`, and `AVG4_SESSION_REPORT.md` first.
+The next study is now locked to Qwen3-8B-Base + DeepScaleR; read
+`company/NEXT_STUDY_PLAN.md` and `company/STUDY_LOCK.json`. The currently approved
+phase is environment/resume assessment only. Do not train or run CUDA smoke.
 
 ## Research contract
 
@@ -23,7 +26,9 @@ Read `company/START_HERE.md`, `QART_METHOD_AND_MOTIVATION.md`,
 
 ## Offline company execution
 
-- First task is environment/asset inventory only. See `company/FIRST_TASK_CLAUDE.md`.
+- First task is environment/asset inventory and resume-capability assessment only.
+  See `company/FIRST_TASK_CLAUDE.md`. Fixed-tensor CPU serialization may be checked
+  without backward/optimizer steps; actual GPU2→4→2 remains NOT_TESTED.
 - Existing Modal wrappers and online preparation are historical code, not a
   company launcher. Map paths and rebuild evidence gates for the exact company
   binding; never delete assertions merely to force a run through.

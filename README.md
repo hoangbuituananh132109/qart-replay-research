@@ -1,5 +1,11 @@
 # QART — RL trajectory reuse for quantization adaptation
 
+**Next study confirmed:** [Qwen3-8B-Base + DeepScaleR plan](company/NEXT_STUDY_PLAN.md).
+Current phase: environment and workspace/GPU-count resume assessment; **no training**.
+[Claude prompt](company/FIRST_TASK_CLAUDE.md) · [immutable study/data pins](company/STUDY_LOCK.json).
+The new data is hosted in a private HF dataset; transfer it manually from an
+authenticated browser. The previous public release remains the historical1.5B pilot.
+
 **Offline company handoff:** read [company/START_HERE.md](company/START_HERE.md).
 Public repository: [qart-replay-research](https://github.com/hoangbuituananh132109/qart-replay-research).
 Offline bundle: [handoff-2026-12-05 release](https://github.com/hoangbuituananh132109/qart-replay-research/releases/tag/handoff-2026-12-05).

@@ -1,0 +1,33 @@
+{
+  "schema": "qart-study-lock-v1",
+  "status": "MODEL_AND_DATA_CONFIRMED_ENV_RESUME_ASSESSMENT_ONLY",
+  "model": {
+    "repo_id": "Qwen/Qwen3-8B-Base",
+    "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+    "regime": "full BF16 weights and current-policy BF16 rollout",
+    "weights_transferred": false
+  },
+  "train_source": {
+    "repo_id": "agentica-org/DeepScaleR-Preview-Dataset",
+    "revision": "b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29",
+    "raw_records": 40315
+  },
+  "private_data": {
+    "repo_id": "TuanAnhHoangBui/qart-deepscaler-8b-20261205",
+    "repo_type": "dataset",
+    "private": true,
+    "revision": "13c0fa61446adfa267d06944eeca51619ddd11e6",
+    "archive": "qart_deepscaler8b_data_v1_20261205.zip",
+    "archive_bytes": 23572690,
+    "archive_sha256": "059c7e46b6b429b43c2b9b9d22c46e2370ee9e24af245bf4f8d7bb596805746a",
+    "manifest_sha256": "c7cadfcd8c6a4a0c25fe3de9b55239c23b22efadaf44f26402783d7e58922918",
+    "counts": {"train": 37737, "dev": 1024, "calibration": 512, "math500": 500, "aime2024": 30, "aime2025": 30},
+    "scope": "CPU data integrity and lexical hygiene; not mathematical correctness or training readiness"
+  },
+  "hardware_available": {"gpu": "B200", "count_min": 2, "count_max": 8, "availability": "intermittent workspaces"},
+  "authorized_now": ["CPU environment/API inventory", "read-only nvidia-smi/topology", "CPU fixed-tensor checkpoint save/load without backward or optimizer step", "small local report export"],
+  "not_authorized_now": ["8B weights load", "RL/SFT/QAT training", "CUDA forward/backward or optimizer smoke", "GPU world-size-change test", "automatic package reinstall", "benchmark inference"],
+  "resume_gpu_evidence": "NOT_TESTED",
+  "training_adapter_status": "NOT_IMPLEMENTED_OR_VERIFIED",
+  "remaining_choices": ["engine and offline runtime bundle", "exact resume binding", "run-card budget", "final hyperparameters and plateau thresholds after inventory"]
+}
