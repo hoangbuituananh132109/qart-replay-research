@@ -1,5 +1,11 @@
 # QART — motivation và phương pháp hiện tại
 
+**2026-12-05: cơ sở toán đã viết trong [QART_MATHEMATICAL_FOUNDATION.md](QART_MATHEMATICAL_FOUNDATION.md).**
+Đọc objective đúng batch normalization, proof replay-KL projection, phân rã
+quantized CE, SFT+KL mixture target, điều kiện chuyển sang native/reward, và
+sổ claim–assumption–evidence. Không có dominance/convergence theorem cho pilot;
+không thêm GPU. Số liệu hiện hành vẫn là avg@4 phía dưới.
+
 **2026-12-05: eval chuẩn avg@4 đã hoàn tất cho14bản, không train lại.**
 Xem `AVG4_SESSION_REPORT.md`: full-response/full-reference Math-Verify,
 temperature1,4samples/câu, native4k, CC2048. MATH500: RL→PTQ38.25%,

@@ -1,0 +1,101 @@
+{
+  "status": "PASS",
+  "kind": "CPU_ALGEBRA_AND_EXISTING_EVIDENCE_ONLY",
+  "checks": {
+    "check_empirical_projection": {
+      "status": "PASS",
+      "details": {
+        "batch_mean_nll": 0.862644115759329,
+        "global_token_mean_nll": 0.8875828125775792,
+        "sequence_projection_scale_s": 0.5833333333333333,
+        "sequence_projection_nll": 0.629698221949318
+      }
+    },
+    "check_positive_event_and_reward_bridge": {
+      "status": "PASS",
+      "details": {
+        "sequence_kl": 0.42587610536829174,
+        "accepted_probability": 0.7,
+        "accepted_probability_lower_bound": 0.653197264742181
+      }
+    },
+    "check_quantized_logit_identity": {
+      "status": "PASS",
+      "details": {
+        "max_identity_abs_error": 1.1102230246251565e-15,
+        "toy_ptq_squared_loss": 0.9603999999999999,
+        "toy_task_aware_squared_loss": 0.0004000000000000007
+      }
+    },
+    "check_mixture_objective_gradient": {
+      "status": "PASS",
+      "details": {
+        "binary_kl_after_hard_target_improvement": 0.31123867958305756,
+        "binary_lambda1_optimum": [
+          0.8,
+          0.2
+        ]
+      }
+    },
+    "check_runtime_nll_bound": {
+      "status": "PASS",
+      "details": {
+        "nll_difference": 0.009267340154879067,
+        "absolute_logprob_bound": 0.10034973415632249
+      }
+    },
+    "check_sequence_chain_rule": {
+      "status": "PASS",
+      "details": {
+        "horizon": 4,
+        "chain_rule_kl": 0.7080936397034423,
+        "sequence_tv": 0.4069389351956144,
+        "finite_toy_coverage_C": 3.75,
+        "token_kl_epsilon": 0.35371005198246075
+      }
+    },
+    "check_order_counterexample": {
+      "status": "PASS",
+      "details": {
+        "0.0": {
+          "AB": 0.5,
+          "BA": 0.25
+        },
+        "1.0": {
+          "AB": 0.75,
+          "BA": 0.5
+        }
+      }
+    },
+    "check_saved_evidence": {
+      "status": "PASS",
+      "details": {
+        "qat_minus_matched_sft": {
+          "native_gain_pp": 2.799999999999997,
+          "bf16_shadow_gain_pp": 2.2499999999999964,
+          "quant_gap_reduction_pp": 0.5500000000000005,
+          "gap_reduction_bootstrap95_pp": [
+            -2.4,
+            3.55
+          ]
+        },
+        "kl_minus_qat": {
+          "native_gain_pp": 1.6000000000000014,
+          "bf16_shadow_gain_pp": 1.4000000000000012,
+          "quant_gap_reduction_pp": 0.20000000000000018,
+          "gap_reduction_bootstrap95_pp": [
+            -2.85,
+            3.25
+          ]
+        },
+        "source_sha256": {
+          "local_runs\\qart-avg4-s42-20261205-a01\\report.json": "c934146bf7b8fd720650555747a4952685e165e7e5d63d43f028dff0a79c8f4a",
+          "local_runs\\qart-avg4-s42-20261205-a01\\independent_audit.json": "1e7c78ebf4f2347a747b420352a5f651a1cde342e891e6f7f438eaca2b6dfb95"
+        }
+      }
+    }
+  },
+  "gpu_jobs_launched": 0,
+  "new_ml_experiments": 0,
+  "note": "Numerical sanity checks do not replace analytical proofs or establish generalization."
+}

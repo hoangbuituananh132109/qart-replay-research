@@ -5,6 +5,12 @@ Current research question/motivation:
 Reuse BF16 RL trajectories to adapt precision; curriculum and PG are optional.
 This design update does not launch a new GPU experiment.
 
+Mathematical formulation/proofs with explicit assumptions and limits:
+[QART_MATHEMATICAL_FOUNDATION.md](QART_MATHEMATICAL_FOUNDATION.md).
+Current measured results: [AVG4_SESSION_REPORT.md](AVG4_SESSION_REPORT.md).
+The historical greedy/boxed-only results below use a different protocol.
+CPU mathematical checks: `python check_qart_mathematics.py` (no GPU/network).
+
 
 Newest control COMPLETE: same-runtime BF16-SFT and QAT with QDQ off.
 MATH500 BF16 scores both347/500; NVFP4 deployment294/500 vs326/500.
