@@ -1,5 +1,14 @@
 # QART — RL trajectory reuse for quantization adaptation
 
+**Offline company handoff:** read [company/START_HERE.md](company/START_HERE.md).
+Public repository: [qart-replay-research](https://github.com/hoangbuituananh132109/qart-replay-research).
+Offline bundle: [handoff-2026-12-05 release](https://github.com/hoangbuituananh132109/qart-replay-research/releases/tag/handoff-2026-12-05).
+The release ZIP includes code, fixed datasets, historical RL trajectories and
+hash manifests; it excludes model weights. Agent entrypoints are [AGENTS.md](AGENTS.md)
+and [CLAUDE.md](CLAUDE.md). The first task is CPU/environment inventory and a
+small local text report. Company training-path migration is not yet GPU-verified.
+The repository is public; company reports are not automatically uploaded.
+
 Current research question/motivation:
 [QART_METHOD_AND_MOTIVATION.md](QART_METHOD_AND_MOTIVATION.md).
 Paper motivation and method draft:
