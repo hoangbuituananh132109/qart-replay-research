@@ -1,4 +1,6 @@
-**LATEST: CPU-only KL loss/gradient and saved-evidence audit complete. Read KL_LOSS_GRADIENT_AUDIT.md. No loss-sign/mask/detach/normalization bug found;4 CPU tests PASS. Old SFT train full-vocab KL missing. Heldout +17.49% is inconclusive on32 prompts (16 improve/16 worsen); QDQ/native probability mismatch remains separate. User has NOT authorized more GPU. Container inventory empty.**
+**LATEST 2026-12-05: saved-output/CPU-parser audit complete; read EVAL_OUTPUT_AUDIT_20261205.md. Cap/repetition does not explain most paired flips. Old scorer requires boxed answers;668 no-box outputs checked on CPU, with format-related false negatives confirmed. Old primary scores preserved. Current Qwen2.5-Math1.5B is native4k, so16k output requires explicitly labeled context extrapolation. Avg@4 proposed, NOT executed; no GPU or retraining.**
+
+**CPU-only KL loss/gradient and saved-evidence audit complete. Read KL_LOSS_GRADIENT_AUDIT.md. No loss-sign/mask/detach/normalization bug found;4 CPU tests PASS. Old SFT train full-vocab KL missing. Heldout +17.49% is inconclusive on32 prompts (16 improve/16 worsen); QDQ/native probability mismatch remains separate. User has NOT authorized more GPU. Container inventory empty.**
 
 **COMPLETE: SFT+KL evaluation-only resume finished. Read KL_EVAL_RESUME_LIVE_STATE.md and KL_REPLAY_SESSION_REPORT.md. No GPU or training job running.**
 
