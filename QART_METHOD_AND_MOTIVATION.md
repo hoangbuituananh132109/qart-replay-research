@@ -1,5 +1,15 @@
 # QART — motivation và phương pháp hiện tại
 
+**2026-12-05: eval chuẩn avg@4 đã hoàn tất cho14bản, không train lại.**
+Xem `AVG4_SESSION_REPORT.md`: full-response/full-reference Math-Verify,
+temperature1,4samples/câu, native4k, CC2048. MATH500: RL→PTQ38.25%,
+matched BF16-SFT→PTQ40.55%, replay NVFP443.35%, recovery43.40%,
+replay+KL44.95%. Không trộn bảng mới với điểm greedy/boxed-only cũ dưới đây.
+Replay hơn RL→PTQ5.10điểm và matched SFT→PTQ2.80điểm trong pilot;
+chưa phân biệt được từ-gốc với recovery hoặc lợi ích KL trên MATH500.
+Chênh lệch độ hụt sau quant vẫn chưa rõ: chưa tách được giảm sai số quant
+khỏi cải thiện policy BF16 nền. GPU/CPU đều đã dừng; chưa có lệnh train tiếp.
+
 Ngày: 2026-12-04, Asia/Bangkok. Trạng thái: khung nghiên cứu để thảo luận,
 đã cập nhật theo pilot; không phải lệnh chạy GPU. Tài liệu này xác định hướng
 chính mới, thay phần trọng tâm phương pháp trong proposal Downloads v0.1.

@@ -9,7 +9,7 @@ from pathlib import Path
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument('run_id')
-    parser.add_argument('--prefix',choices=('quant_runs','qat_runs'),default='quant_runs')
+    parser.add_argument('--prefix',choices=('quant_runs','qat_runs','eval_runs'),default='quant_runs')
     args=parser.parse_args()
     os.environ['MODAL_PROFILE']='pippa5'
     import modal

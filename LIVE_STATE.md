@@ -1,4 +1,4 @@
-**LATEST 2026-12-05: user AUTHORIZED standard-parser Dev+MATH500 avg@4 for14existing exports, no training, increased CC2048. CPU gate PASS; B200 generation running as qart-avg4-s42-20261205-a01, app ap-JkbrTLIXyIUfIquca9firL. Read AVG4_LIVE_STATE.md and AVG4_EVAL_PLAN_20261205.md. Monitor continuously, generation GPU off before CPU scoring; do not launch other GPU jobs.**
+**LATEST 2026-12-05 COMPLETE: standard-parser Dev+MATH500 avg@4 for14existing exports,42,336responses, CC2048, native4k, no training. Independent audit PASS. Read AVG4_SESSION_REPORT.md and AVG4_LIVE_STATE.md. MATH500: RL→PTQ38.25%, matched SFT→PTQ40.55%, replay NVFP443.35%, recovery43.40%, replay+KL44.95%. These are sampled T1/full-gold/full-prediction parser scores, distinct from old greedy boxed-only scores. GPU and CPU apps stopped; containers[]. No next GPU job.**
 
 **Saved-output/CPU-parser audit complete; read EVAL_OUTPUT_AUDIT_20261205.md. Cap/repetition does not explain most paired flips. Old scorer requires boxed answers;668 no-box outputs checked on CPU. Old primary scores preserved. New full-reference gold parsing also fixes loss of multiple boxed answers.**
 

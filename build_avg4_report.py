@@ -38,6 +38,32 @@ def build(run_id):
   'The generation GPU is released before bulk CPU scoring. Native-model weights and training rewards were unchanged.',
   'Raw texts/token IDs, seeds, individual context budgets, server logs and scheduler/memory telemetry are preserved.',
   '', 'This remains a50-step, single-training-seed pilot. Avg@4 reduces sampled-evaluation uncertainty; it does not establish convergence or full-study superiority.']
+ audit=json.loads((folder/'independent_audit.json').read_text())
+ lines+=['','## Paired MATH500 differences (right minus left)','',
+  '| Comparison | Difference, percentage points | Paired prompt-bootstrap95% |',
+  '|---|---:|---:|']
+ for left,right in [('matched_sft_ptq','qat_nvfp4'),('rl_ptq','qat_nvfp4'),('recovery_nvfp4','qat_nvfp4'),('qat_nvfp4','kl_nvfp4')]:
+  a=audit['pairs'][left+'__to__'+right+'_math500'];ci=a['bootstrap95']
+  lines.append(f"|{LABELS[left]} → {LABELS[right]}|{100*a['right_minus_left']:+.2f}|{100*ci[0]:+.2f} to {100*ci[1]:+.2f}|")
+ lines+=['','These are exploratory within-pilot intervals, not confirmation across training seeds or a correction for multiple comparisons.',
+  '', '## Interpretation and evidence limits', '',
+  'CONFIRMED:14existing exports,42,336complete responses, identical prompts/seeds/serve controls, one physical B200, all contexts<=4096, zero optimizer steps. Independent audit PASS.',
+  '', 'EXPLORATORY: replay NVFP4 exceeds RL→PTQ by5.10points and matched BF16-SFT→PTQ by2.80points on MATH500. Original-init replay and final-RL-init recovery have nearly identical point estimates. KL adds1.60points on MATH500 with an interval including zero; its Dev increase is4.59points (paired interval1.17–8.20).',
+  '', 'Quantization-gap caution: matched BF16-SFT46.15→40.55 loses5.60points; replay shadow48.40→43.35 loses5.05points; KL shadow49.80→44.95 loses4.85points. The0.55point improvement in quantization gap over matched SFT has interval[-2.40,+3.55]; the0.20point KL gap change has interval[-2.85,+3.25]. Better native task score does not yet isolate reduced quantization error from a better underlying learned policy.',
+  '', 'FAILED / INCOMPLETE: no unresolved generation/scoring failure. CPU preflight exposed loss of multi-answer gold in the old last-box-only extraction; fixed before GPU submission. Old training rewards and old score artifacts remain unchanged.',
+  '', 'HIGHEST VERIFIED RUNG: R5 pilot with a complete matched evaluation. Full convergence, multiple training seeds, scale-up and broad behavioral fidelity remain unverified.',
+  '', 'RECOMMENDED NEXT: discuss a converged BF16-RL run and frozen controls for the next study. No further training or GPU job is launched by this report.']
+ before=json.loads((root/'local_runs/avg4_billing_before_20261205.json').read_text())
+ after=json.loads((root/'local_runs/avg4_billing_after_20261205.json').read_text())
+ cost=float(after['metered_cost_breakdown']['ephemeral_apps'])-float(before['metered_cost_breakdown']['ephemeral_apps'])
+ gen=json.loads((folder/'generation_report.json').read_text())
+ running=max(v[s]['generation']['max_running'] for v in report['variants'].values() for s in ('dev','math500'))
+ lines+=['','## Compute, shutdown and provenance','',
+  f'GPU generation{gen["wall_s"]/60:.2f}minutes; CPU scoring{report["scoring_wall_s"]:.2f}seconds. Observed peak running{running:.0f}requests. Account compute snapshot delta${cost:.6f}of credit, not an invoice or isolated per-function bill.',
+  'GPU app ap-JkbrTLIXyIUfIquca9firL stopped2026-12-05 11:02:38Bangkok before CPU scoring. CPU app ap-7Nob6pm58TOl3pYC6FY8zR stopped11:06:24. Final container inventory[]. Final GPU snapshot5MiB, utilization0.',
+  'Physical GPU GPU-1fc76f57-cf95-02fc-a76b-9c29164f1367; driver620.70.06, driver CUDA interface13.5; pinned torch2.14.0+cu130, transformers5.20.2, vLLM0.33.0, ModelOpt0.48.0, Math-Verify0.9.0.',
+  f'Raw evidence and all28Parquet score files: local_runs/{run_id}/ and Modal volume qart-bf16-20261204:/eval_runs/{run_id}/. Model weights remain on Modal. Exact-source archive: provenance/avg4_exact_mounts_20261205_a01.zip.',
+  'Protocol: avg4_protocol_20261205.json. Integrity/paired audit: audit_avg4_results.py and independent_audit.json. Raw server/scheduler/resource logs, generation/scoring receipts and billing/shutdown snapshots are retained.']
  destination=root/'AVG4_SESSION_REPORT.md';destination.write_text('\n'.join(lines)+'\n',encoding='utf-8')
  target=root/'runs'/run_id;target.mkdir(parents=True,exist_ok=True);(target/'SESSION_REPORT.md').write_text(destination.read_text(),encoding='utf-8')
  print(destination)
