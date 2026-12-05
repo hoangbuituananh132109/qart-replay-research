@@ -1,0 +1,94 @@
+{
+  "protocol_id": "qart-standard-avg4-4k-cc2048-v1",
+  "source_run": "qart-bf16-s42-20261204-a03",
+  "tokenizer": "/data/cache/hf/models--Qwen--Qwen2.5-Math-1.5B/snapshots/4a83ca6e4526a4f2da3aa259ec36c259f66b2ab2",
+  "variants": [
+    {
+      "name": "c0_bf16",
+      "path": "/data/runs/qart-bf16-s42-20261204-a03/checkpoints/step_0000",
+      "precision": "bf16"
+    },
+    {
+      "name": "c0_ptq",
+      "path": "/data/quant_runs/qart-ptq-c0-nvfp4-s42-20261204-a01/nvfp4_checkpoint",
+      "precision": "nvfp4"
+    },
+    {
+      "name": "rl_bf16",
+      "path": "/data/runs/qart-bf16-s42-20261204-a03/checkpoints/step_0050",
+      "precision": "bf16"
+    },
+    {
+      "name": "rl_ptq",
+      "path": "/data/quant_runs/qart-grpo-ptq-nvfp4-s42-20261204-a01/nvfp4_checkpoint",
+      "precision": "nvfp4"
+    },
+    {
+      "name": "old_runtime_sft_bf16",
+      "path": "/data/runs/qart-rs-bf16-s42-20261204-a01/checkpoints/step_0050",
+      "precision": "bf16"
+    },
+    {
+      "name": "old_runtime_sft_ptq",
+      "path": "/data/qat_runs/qart-sft-nvfp4-s42-20261204-a01/bf16_sft_ptq/nvfp4_checkpoint",
+      "precision": "nvfp4"
+    },
+    {
+      "name": "matched_sft_bf16",
+      "path": "/data/qat_runs/qart-matched-bf16-qat-off-s42-20261204-a01/checkpoints/step_0050",
+      "precision": "bf16"
+    },
+    {
+      "name": "matched_sft_ptq",
+      "path": "/data/qat_runs/qart-matched-bf16-qat-off-s42-20261204-a01/bf16_sft_ptq/nvfp4_checkpoint",
+      "precision": "nvfp4"
+    },
+    {
+      "name": "qat_bf16_off",
+      "path": "/data/matched_prepared_20261204_a01/qat_off_bf16_checkpoint",
+      "precision": "bf16"
+    },
+    {
+      "name": "qat_nvfp4",
+      "path": "/data/qat_runs/qart-sft-nvfp4-s42-20261204-a01/nvfp4_checkpoint",
+      "precision": "nvfp4"
+    },
+    {
+      "name": "recovery_bf16",
+      "path": "/data/qat_runs/qart-recovery-qat-s42-20261204-a01/bf16_checkpoint",
+      "precision": "bf16"
+    },
+    {
+      "name": "recovery_nvfp4",
+      "path": "/data/qat_runs/qart-recovery-qat-s42-20261204-a01/nvfp4_checkpoint",
+      "precision": "nvfp4"
+    },
+    {
+      "name": "kl_bf16_off",
+      "path": "/data/qat_runs/qart-replay-kl-final-s42-20261204-a01/bf16_checkpoint",
+      "precision": "bf16"
+    },
+    {
+      "name": "kl_nvfp4",
+      "path": "/data/qat_runs/qart-replay-kl-final-s42-20261204-a01/nvfp4_checkpoint",
+      "precision": "nvfp4"
+    }
+  ],
+  "parser": "Math-Verify0.9.0: full prediction Latex+Expr defaults; full gold Latex boxed_match_priority=0, preserve multi-answer sets",
+  "temperature": 1.0,
+  "top_p": 1.0,
+  "top_k": -1,
+  "samples_per_question": 4,
+  "context_length": 4096,
+  "output_budget": "4096 - prompt length",
+  "client_cc": 2048,
+  "max_num_seqs": 2048,
+  "max_num_batched_tokens": 32768,
+  "kv_cache_dtype": "auto",
+  "gpu_memory_utilization": 0.96,
+  "shuffle": false,
+  "training": false,
+  "seed_policy": "SHA256(qart-avg4-v1|42|question_hash|sample_id), first4bytes mod2**31",
+  "hardware": "1xB200 sequential, no concurrent model replicas",
+  "new_optimizer_steps": 0
+}

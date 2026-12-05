@@ -1,4 +1,6 @@
-**LATEST 2026-12-05: saved-output/CPU-parser audit complete; read EVAL_OUTPUT_AUDIT_20261205.md. Cap/repetition does not explain most paired flips. Old scorer requires boxed answers;668 no-box outputs checked on CPU, with format-related false negatives confirmed. Old primary scores preserved. Current Qwen2.5-Math1.5B is native4k, so16k output requires explicitly labeled context extrapolation. Avg@4 proposed, NOT executed; no GPU or retraining.**
+**LATEST 2026-12-05: user AUTHORIZED standard-parser Dev+MATH500 avg@4 for14existing exports, no training, increased CC2048. CPU gate PASS; B200 generation running as qart-avg4-s42-20261205-a01, app ap-JkbrTLIXyIUfIquca9firL. Read AVG4_LIVE_STATE.md and AVG4_EVAL_PLAN_20261205.md. Monitor continuously, generation GPU off before CPU scoring; do not launch other GPU jobs.**
+
+**Saved-output/CPU-parser audit complete; read EVAL_OUTPUT_AUDIT_20261205.md. Cap/repetition does not explain most paired flips. Old scorer requires boxed answers;668 no-box outputs checked on CPU. Old primary scores preserved. New full-reference gold parsing also fixes loss of multiple boxed answers.**
 
 **CPU-only KL loss/gradient and saved-evidence audit complete. Read KL_LOSS_GRADIENT_AUDIT.md. No loss-sign/mask/detach/normalization bug found;4 CPU tests PASS. Old SFT train full-vocab KL missing. Heldout +17.49% is inconclusive on32 prompts (16 improve/16 worsen); QDQ/native probability mismatch remains separate. User has NOT authorized more GPU. Container inventory empty.**
 
