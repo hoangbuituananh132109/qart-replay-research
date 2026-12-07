@@ -1,12 +1,17 @@
 {
   "schema": "qart-study-lock-v1",
-  "status": "MODEL_AND_DATA_CONFIRMED_ENV_RESUME_ASSESSMENT_ONLY",
+  "status": "SMALL_MODEL_FIRST_ENV_RESUME_ASSESSMENT_ONLY",
+  "updated_date": "2026-12-07",
   "model": {
-    "repo_id": "Qwen/Qwen3-8B-Base",
-    "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+    "repo_id": "Qwen/Qwen3-1.7B-Base",
+    "revision": "ea980cb0a6c2ae4b936e82123acc929f1cec04c1",
     "regime": "full BF16 weights and current-policy BF16 rollout",
     "weights_transferred": false
   },
+  "scale_up_models": [
+    {"repo_id": "Qwen/Qwen3-4B-Base", "revision": "906bfd4b4dc7f14ee4320094d8b41684abff8539", "status": "AFTER_SMALL_PILOT_NOT_LAUNCHED"},
+    {"repo_id": "Qwen/Qwen3-8B-Base", "revision": "49e3418fbbbca6ecbdf9608b4d22e5a407081db4", "status": "DEFERRED_UNTIL_LARGER_GPU_AVAILABLE"}
+  ],
   "train_source": {
     "repo_id": "agentica-org/DeepScaleR-Preview-Dataset",
     "revision": "b6ae8c60f5c1f2b594e2140b91c49c9ad0949e29",
@@ -22,11 +27,14 @@
     "archive_sha256": "059c7e46b6b429b43c2b9b9d22c46e2370ee9e24af245bf4f8d7bb596805746a",
     "manifest_sha256": "c7cadfcd8c6a4a0c25fe3de9b55239c23b22efadaf44f26402783d7e58922918",
     "counts": {"train": 37737, "dev": 1024, "calibration": 512, "math500": 500, "aime2024": 30, "aime2025": 30},
-    "scope": "CPU data integrity and lexical hygiene; not mathematical correctness or training readiness"
+    "scope": "CPU data integrity and lexical hygiene; not mathematical correctness or training readiness",
+    "tokenizer_source": "Qwen/Qwen3-8B-Base@49e3418fbbbca6ecbdf9608b4d22e5a407081db4",
+    "small_model_input_policy": "Use raw problem/gold and separate retokenized audited view; do not overwrite original private payload"
   },
-  "hardware_available": {"gpu": "B200", "count_min": 2, "count_max": 8, "availability": "intermittent workspaces"},
+  "hardware_available": {"gpu": "B200", "count_min": 2, "count_max": 8, "availability": "currently busy; deferred"},
+  "rental_candidate": {"provider": "Vast.ai", "gpu": "RTX3090", "count_candidates": [1, 2], "rented": false, "rate": null, "run_budget": null, "feasibility": "NOT_GPU_TESTED"},
   "authorized_now": ["CPU environment/API inventory", "read-only nvidia-smi/topology", "CPU fixed-tensor checkpoint save/load without backward or optimizer step", "small local report export"],
-  "not_authorized_now": ["8B weights load", "RL/SFT/QAT training", "CUDA forward/backward or optimizer smoke", "GPU world-size-change test", "automatic package reinstall", "benchmark inference"],
+  "not_authorized_now": ["model weights load", "GPU rental submission", "RL/SFT/QAT training", "CUDA forward/backward or optimizer smoke", "GPU world-size-change test", "automatic package reinstall", "benchmark inference"],
   "resume_gpu_evidence": "NOT_TESTED",
   "training_adapter_status": "NOT_IMPLEMENTED_OR_VERIFIED",
   "remaining_choices": ["engine and offline runtime bundle", "exact resume binding", "run-card budget", "final hyperparameters and plateau thresholds after inventory"]

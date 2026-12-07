@@ -1,10 +1,15 @@
 # Bàn giao QART cho Claude dùng DeepSeek trên máy công ty
 
-## Lượt hiện tại: 8B, chỉ kiểm tra môi trường/resume
+**UPDATE2026-12-07:** active scope chuyển sang model nhỏ trước; đọc
+`SMALL_MODEL_PLAN.md`.1.7B là ưu tiên đầu,4B sau,8B deferred. Các ZIP ngày12-05
+là snapshot cũ; ưu tiên source/prompt current trên nhánhresearch. Chưa thuê/chạy
+GPU hoặc training. Dataset8B vẫn dùng raw problems/golds, cần retokenize view.
 
-Đã chốt **Qwen3-8B-Base + DeepScaleR**. Đọc `NEXT_STUDY_PLAN.md`,
+## Lượt hiện tại: model nhỏ, chỉ kiểm tra môi trường/resume
+
+Ưu tiên **Qwen3-1.7B-Base + DeepScaleR**,4B và8B ở các lượt sau. Đọc `SMALL_MODEL_PLAN.md`,
 `STUDY_LOCK.json` và dùng nguyên prompt `FIRST_TASK_CLAUDE.md`.
-Chưa train, chưa load weights8B, chưa chạy CUDA smoke; trả báo cáo về trước.
+Chưa train, chưa load model weights, chưa chạy CUDA smoke; trả báo cáo về trước.
 Khả năng đổi workspace/số GPU hiện **NOT_TESTED**, không phải tính năng đã sẵn sàng.
 
 Hai gói riêng, tải ở máy có mạng rồi chuyển thủ công:
@@ -17,7 +22,7 @@ Hai gói riêng, tải ở máy có mạng rồi chuyển thủ công:
 
 Chạy các lệnh trong `FIRST_TASK_CLAUDE.md`, viết hai assessment rồi gửi
 `company_reports/return_env_resume_001/report.zip` về đây. Không chạy các runbook
-historical bên dưới cho lượt8B. Root `config.json` vẫn là cấu hình pilot1.5B.
+historical bên dưới cho lượt mới. Root `config.json` vẫn là cấu hình pilot1.5B.
 
 ## 1. Đọc và làm việc theo vai trò
 

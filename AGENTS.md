@@ -2,7 +2,8 @@
 
 Read `company/START_HERE.md`, `QART_METHOD_AND_MOTIVATION.md`,
 `QART_MATHEMATICAL_FOUNDATION.md`, and `AVG4_SESSION_REPORT.md` first.
-The next study is now locked to Qwen3-8B-Base + DeepScaleR; read
+The active plan is now small-model-first: Qwen3-1.7B-Base, then4B, with8B deferred.
+Read `company/SMALL_MODEL_PLAN.md`,
 `company/NEXT_STUDY_PLAN.md` and `company/STUDY_LOCK.json`. The currently approved
 phase is environment/resume assessment only. Do not train or run CUDA smoke.
 

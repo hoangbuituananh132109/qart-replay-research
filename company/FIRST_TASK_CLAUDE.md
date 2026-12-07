@@ -1,6 +1,9 @@
 # Prompt cho Claude/DeepSeek — kiểm kê môi trường và resume, CHƯA TRAIN
 
-Model/source đã được user chốt: **Qwen/Qwen3-8B-Base + DeepScaleR**.
+UPDATE2026-12-07: ưu tiên **Qwen/Qwen3-1.7B-Base + DeepScaleR**,4B sau,8B deferred.
+Đọc `company/SMALL_MODEL_PLAN.md` trước. GPU công ty đang bận; chưa thuê máy Vast.
+First task vẫn chỉ inventory/resume report, không training. Data private v1 dùng
+tokenizer8B; cần view retokenized/audit theo model nhỏ, không ghi đè payload cũ.
 Đọc `company/STUDY_LOCK.json`: revisions, data private HF, counts/SHA và phạm vi
 hiện tại. Máy này offline; người nghiên cứu ở nơi khác không có quyền chạy tại đây.
 Bạn thực thi local và trả báo cáo nhỏ để thảo luận trước bất kỳ training nào.
@@ -13,7 +16,7 @@ Bạn thực thi local và trả báo cáo nhỏ để thảo luận trước b�
   không backward, không optimizer.step; phân loại đúng mức chứng cứ.
 - Viết assessment rồi export report.zip <=512KiB.
 
-**Không load weights8B, train RL/SFT/QAT, CUDA forward/backward/optimizer smoke,
+**Không load model weights, train RL/SFT/QAT, CUDA forward/backward/optimizer smoke,
 benchmark inference, thuê/chạy Modal, cài đè packages hoặc tải qua mạng.**
 GPU world-size2→4→2 thực tế phải ghi NOT_TESTED ở lượt này. Tài liệu có API hỗ trợ
 không tương đương binding của ta đã resume thành công.

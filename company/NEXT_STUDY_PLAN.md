@@ -1,5 +1,11 @@
 # QART lượt chính — model/data và train qua các workspace rảnh
 
+**UPDATE2026-12-07:** user chuyển ưu tiên sang model nhỏ trước, do GPU lớn đang
+bận. [SMALL_MODEL_PLAN.md](SMALL_MODEL_PLAN.md) là kế hoạch active: Qwen3-1.7B-Base
+trước,4B sau;8B bên dưới là scale-up deferred. Data private v1 được giữ nguyên;
+retokenize/audit cho model nhỏ trước khi dùng. Chưa thuê/chạy GPU hoặc training.
+Các thông số8B bên dưới không tự áp cho lượt3090.
+
 2026-12-05, Asia/Bangkok. **USER ĐÃ CHỐT Qwen3-8B-Base + DeepScaleR.**
 Được cập nhật kế hoạch/GitHub, chuẩn bị data private HF và yêu cầu Claude kiểm tra
 môi trường/khả năng resume. **CHƯA ĐƯỢC TRAIN; gửi báo cáo về trước.**
